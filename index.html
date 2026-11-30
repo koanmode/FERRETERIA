@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DATAWAVES - FERRETERÍA CAD (.IAM / .IPT / .STL)</title>
+    <title>DATAWAVES - FERRETERÍA CAD</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,8 +36,8 @@
                             panel: '#272b30',
                             panelAlt: '#2e3339',
                             border: '#3a4048',
-                            accent: '#1da1f2',
-                            accentHover: '#1488d1',
+                            accent: '#78b242',
+                            accentHover: '#64983a',
                             text: '#e2e6ec',
                             muted: '#9aa2ad'
                         }
@@ -66,10 +66,10 @@
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #1c1f24; }
         ::-webkit-scrollbar-thumb { background: #3e454e; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #1da1f2; }
+        ::-webkit-scrollbar-thumb:hover { background: #78b242; }
         .row-drop-active {
-            background-color: rgba(29, 161, 242, 0.22) !important;
-            outline: 2px solid #1da1f2;
+            background-color: rgba(120, 178, 66, 0.22) !important;
+            outline: 2px solid #78b242;
             outline-offset: -2px;
         }
         .row-has-obs {
@@ -113,11 +113,11 @@
         }
         .inline-cell-input:focus {
             outline: none;
-            border-color: #1da1f2;
+            border-color: #78b242;
         }
         .cell-changed {
-            border-color: #1da1f2 !important;
-            background-color: #172530 !important;
+            border-color: #78b242 !important;
+            background-color: #1d2a17 !important;
         }
         .dw-tag-chip {
             display: inline-flex;
@@ -137,15 +137,19 @@
             border-color: #526072;
         }
         .dw-tag-chip-changed {
-            border-color: rgba(29, 161, 242, 0.7);
-            background-color: #172530;
+            border-color: rgba(120, 178, 66, 0.7);
+            background-color: #1d2a17;
         }
+        /* Catálogo Datawaves: conserva su acento azul en estilos compartidos */
+        #catalogo-module .inline-cell-input:focus { border-color: #1da1f2; }
+        #catalogo-module .cell-changed { border-color: #1da1f2 !important; background-color: #172530 !important; }
+        #catalogo-module .row-drop-active { background-color: rgba(29, 161, 242, 0.22) !important; outline-color: #1da1f2; }
     </style>
 </head>
 <body id="page-drop-root" class="min-h-screen flex flex-col">
     <div id="page-drop-banner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-40 pointer-events-none">
-        <div class="bg-[#23272c] border border-[#1da1f2] rounded px-3.5 py-1.5 shadow-xl flex items-center gap-2">
-            <i class="fa-solid fa-file-arrow-down text-[#1da1f2] text-xs"></i>
+        <div class="bg-[#23272c] border border-[#78b242] rounded px-3.5 py-1.5 shadow-xl flex items-center gap-2">
+            <i class="fa-solid fa-file-arrow-down text-[#78b242] text-xs"></i>
             <span id="page-drop-target-label" class="text-xs font-mono text-[#e2e6ec]">Suelta sobre la fila deseada o en el listado</span>
         </div>
     </div>
@@ -162,7 +166,7 @@
     <header class="sticky top-0 z-30 bg-[#15181c] border-b border-[#2a2f36] h-12 flex items-center justify-between px-3 sm:px-5 gap-3">
         <div class="flex items-center gap-3 min-w-0">
             <h1 class="font-semibold text-xs sm:text-sm tracking-wider uppercase text-[#e6eaef] truncate">
-                DATAWAVES - FERRETERÍA CAD (.IAM / .IPT / .STL)
+                DATAWAVES - FERRETERÍA CAD
             </h1>
             <span id="db-mode-pill" class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded bg-[#23272c] text-[#b5bcc6] border border-[#343a42]">
                 <span id="db-mode-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
@@ -172,17 +176,17 @@
 
         <div class="flex items-center gap-2 shrink-0">
             <div id="admin-toolbar-actions" class="hidden items-center gap-1.5">
-                <button onclick="saveAllProgress()" class="px-3 py-1 rounded bg-[#1da1f2] hover:bg-[#1488d1] text-white font-semibold text-xs transition flex items-center gap-1.5">
+                <button onclick="saveAllProgress()" class="px-3 py-1 rounded bg-[#78b242] hover:bg-[#64983a] text-white font-semibold text-xs transition flex items-center gap-1.5">
                     <i class="fa-solid fa-floppy-disk"></i>
                     <span>Guardar</span>
                 </button>
                 <div class="relative group">
                     <button title="Respaldo JSON" class="px-2.5 py-1 rounded bg-[#252a30] hover:bg-[#2f353d] border border-[#383e47] text-[#d5dbe2] text-xs transition">
-                        <i class="fa-solid fa-database text-[#1da1f2]"></i>
+                        <i class="fa-solid fa-database text-[#78b242]"></i>
                     </button>
                     <div class="absolute right-0 mt-1.5 w-48 bg-[#23272c] border border-[#3a4048] rounded shadow-xl py-1 hidden group-hover:block z-50">
                         <button onclick="exportDatabaseJSON()" class="w-full px-3 py-1.5 text-left text-xs text-[#e2e6ec] hover:bg-[#2e343b] flex items-center gap-2">
-                            <i class="fa-solid fa-file-export text-[#1da1f2]"></i> Exportar (.json)
+                            <i class="fa-solid fa-file-export text-[#78b242]"></i> Exportar (.json)
                         </button>
                         <label class="w-full px-3 py-1.5 text-left text-xs text-[#e2e6ec] hover:bg-[#2e343b] flex items-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-file-import text-amber-400"></i> Importar (.json)
@@ -203,127 +207,52 @@
             </span>
 
             <button
-                id="ai-drawer-toggle-btn"
+                id="side-menu-toggle-btn"
                 type="button"
-                onclick="toggleAiSidebar()"
-                title="Abrir Asistente IA de Ferretería"
-                class="ml-1 px-2.5 py-1.5 rounded bg-[#252a30] hover:bg-[#2f353d] border border-[#383e47] hover:border-[#1da1f2] text-[#e2e6ec] hover:text-[#1da1f2] text-sm transition flex items-center justify-center"
+                onclick="toggleSideMenu()"
+                title="Menú"
+                class="ml-1 px-2.5 py-1.5 rounded bg-[#252a30] hover:bg-[#2f353d] border border-[#383e47] hover:border-[#78b242] text-[#e2e6ec] hover:text-[#78b242] text-sm transition flex items-center justify-center"
             >
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
     </header>
 
-    <!-- Backdrop y Menú Lateral Derecho con Inteligencia Artificial -->
-    <div id="ai-sidebar-backdrop" onclick="closeAiSidebar()" class="fixed inset-0 z-40 bg-black/60 hidden transition-opacity"></div>
+    <!-- Menú lateral -->
+    <div id="side-menu-backdrop" onclick="closeSideMenu()" class="fixed inset-0 z-40 bg-black/60 hidden"></div>
     <aside
-        id="ai-right-sidebar"
-        aria-label="Asistente IA DataWaves"
-        class="fixed top-0 right-0 z-50 h-full w-full sm:w-[430px] max-w-full bg-[#1a1e23] border-l border-[#343a42] shadow-2xl transform translate-x-full transition-transform duration-200 ease-out flex flex-col"
+        id="side-menu"
+        aria-label="Menú"
+        class="fixed top-0 right-0 z-50 h-full w-72 max-w-full bg-[#1a1e23] border-l border-[#343a42] shadow-2xl transform translate-x-full transition-transform duration-200 ease-out flex flex-col"
     >
-        <div class="bg-[#15181c] border-b border-[#2c323b] px-4 py-3 flex items-center justify-between gap-2 shrink-0">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-7 h-7 rounded bg-[#1da1f2]/15 border border-[#1da1f2]/50 text-[#1da1f2] flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-microchip text-xs"></i>
-                </span>
-                <div class="min-w-0">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-white truncate">Asistente IA • Ferretería CAD</h2>
-                    <p class="text-[10px] font-mono text-[#9aa2ad] truncate">Consulta etiquetas, herrajes, modelos y rutas</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button
-                    type="button"
-                    onclick="clearAiChat()"
-                    title="Limpiar conversación"
-                    class="px-2 py-1 rounded bg-[#23272c] hover:bg-[#2f353d] border border-[#383e47] text-[11px] text-[#aeb6c2] hover:text-white transition"
-                >
-                    <i class="fa-solid fa-rotate-right"></i>
-                </button>
-                <button
-                    type="button"
-                    onclick="closeAiSidebar()"
-                    title="Cerrar panel"
-                    class="px-2.5 py-1 rounded bg-[#23272c] hover:bg-red-950/70 border border-[#383e47] hover:border-red-500/60 text-xs text-[#d5dbe2] hover:text-red-300 transition"
-                >
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+        <div class="h-12 bg-[#15181c] border-b border-[#2c323b] px-4 flex items-center justify-between shrink-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-white">Menú</span>
+            <button type="button" onclick="closeSideMenu()" title="Cerrar menú" class="w-7 h-7 rounded bg-[#23272c] hover:bg-[#2f353d] border border-[#383e47] text-xs text-[#d5dbe2] hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
-
-        <!-- ===== NAVEGACIÓN ENTRE MÓDULOS (Ferretería <-> Catálogo Datawaves) ===== -->
-        <div class="bg-[#1d2126] border-b border-[#2e343d] px-4 py-3 shrink-0">
-            <p class="text-[10px] font-mono uppercase tracking-wider text-[#8b94a0] mb-1.5">Ir a módulo</p>
+        <nav class="p-3">
             <button
                 type="button"
                 id="module-switch-btn"
                 onclick="dwcToggleModule()"
-                class="w-full px-3 py-2.5 rounded bg-[#252a30] hover:bg-[#2f353d] border border-[#383e47] hover:border-[#1da1f2] text-left transition flex items-center gap-3 group"
+                class="w-full px-3 py-2.5 rounded bg-[#252a30] hover:bg-[#2f353d] border border-[#383e47] hover:border-[#78b242] text-left text-xs font-semibold uppercase tracking-wider text-white transition flex items-center gap-2.5"
             >
-                <span id="module-switch-icon" class="w-8 h-8 rounded bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-book-open text-xs"></i>
-                </span>
-                <span class="flex-1 min-w-0">
-                    <span id="module-switch-label" class="block text-xs font-bold uppercase tracking-wider text-white truncate">Catálogo Datawaves</span>
-                    <span id="module-switch-sub" class="block text-[10px] font-mono text-[#9aa2ad] truncate">Descripción • Ubicación • Imagen • Ruta</span>
-                </span>
-                <i class="fa-solid fa-arrow-right-arrow-left text-[11px] text-[#7c8591] group-hover:text-[#1da1f2] transition"></i>
+                <i id="module-switch-icon" class="fa-solid fa-book-open text-[#78b242] w-4 text-center"></i>
+                <span id="module-switch-label">Catálogo Datawaves</span>
             </button>
-        </div>
-
-        <div class="bg-[#20242a] border-b border-[#2e343d] px-4 py-2 flex flex-wrap items-center gap-1.5 shrink-0">
-            <span class="text-[10px] font-mono text-[#8b94a0] mr-1">Ejemplos:</span>
-            <button
-                type="button"
-                onclick="askSampleAiQuestion('¿Qué herraje se usa en el rack 400 x 800?')"
-                class="px-2 py-0.5 rounded bg-[#272c33] hover:bg-[#313740] border border-[#3a414c] text-[11px] text-[#cfd5de] transition"
-            >
-                Herraje en rack 400 x 800
-            </button>
-            <button
-                type="button"
-                onclick="askSampleAiQuestion('¿Qué modelos tienen inconsistencias?')"
-                class="px-2 py-0.5 rounded bg-[#272c33] hover:bg-[#313740] border border-[#3a414c] text-[11px] text-[#cfd5de] transition"
-            >
-                Ítems con inconsistencias
-            </button>
-        </div>
-
-        <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs"></div>
-
-        <form onsubmit="handleAiFormSubmit(event)" class="bg-[#15181c] border-t border-[#2c323b] p-3 shrink-0 space-y-2">
-            <div class="flex items-end gap-2">
-                <textarea
-                    id="ai-question-input"
-                    rows="2"
-                    placeholder="Ej: ¿Qué herraje se usa en el rack 400 x 800?"
-                    onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); handleAiFormSubmit(event); }"
-                    class="flex-1 bg-[#1e2227] border border-[#3c434d] focus:border-[#1da1f2] rounded px-3 py-2 text-xs text-[#e2e6ec] placeholder-[#737c88] resize-none focus:outline-none"
-                ></textarea>
-                <button
-                    type="submit"
-                    title="Consultar IA"
-                    class="h-9 px-3.5 rounded bg-[#1da1f2] hover:bg-[#1488d1] text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 shrink-0"
-                >
-                    <i class="fa-solid fa-paper-plane text-[11px]"></i>
-                </button>
-            </div>
-            <div class="flex items-center justify-between text-[10px] font-mono text-[#7c8591]">
-                <span>Analiza etiquetas, descripciones, categorías y archivos</span>
-                <span>Enter para enviar</span>
-            </div>
-        </form>
+        </nav>
     </aside>
 
     <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-4">
         <section class="dw-card p-3">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                 <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#cfd5de]">
-                    <i class="fa-solid fa-filter text-[#1da1f2]"></i>
+                    <i class="fa-solid fa-filter text-[#78b242]"></i>
                     <span>Filtro Múltiple Acumulativo</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs text-[#9aa2ad]">Registros: <strong id="items-count" class="font-mono text-[#1da1f2]">0</strong></span>
+                    <span class="text-xs text-[#9aa2ad]">Registros: <strong id="items-count" class="font-mono text-[#78b242]">0</strong></span>
                     <button
                         type="button"
                         id="filter-obs-btn"
@@ -342,18 +271,18 @@
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-                <input type="text" id="multi-search-1" placeholder="Filtro 1..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#1e2227] border border-[#3c424b] rounded text-xs text-[#e2e6ec] focus:outline-none focus:border-[#1da1f2]">
-                <input type="text" id="multi-search-2" placeholder="Filtro 2..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#1e2227] border border-[#3c424b] rounded text-xs text-[#e2e6ec] focus:outline-none focus:border-[#1da1f2]">
-                <input type="text" id="multi-search-3" placeholder="Filtro 3..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#1e2227] border border-[#3c424b] rounded text-xs text-[#e2e6ec] focus:outline-none focus:border-[#1da1f2]">
-                <input type="text" id="multi-search-4" placeholder="Filtro 4..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#1e2227] border border-[#3c424b] rounded text-xs text-[#e2e6ec] focus:outline-none focus:border-[#1da1f2]">
-                <input type="text" id="multi-search-5" placeholder="Filtro 5..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#1e2227] border border-[#3c424b] rounded text-xs text-[#e2e6ec] focus:outline-none focus:border-[#1da1f2]">
+                <input type="text" id="multi-search-1" placeholder="Filtro 1..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#1e2227] border border-[#3c424b] rounded text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="multi-search-2" placeholder="Filtro 2..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#1e2227] border border-[#3c424b] rounded text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="multi-search-3" placeholder="Filtro 3..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#1e2227] border border-[#3c424b] rounded text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="multi-search-4" placeholder="Filtro 4..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#1e2227] border border-[#3c424b] rounded text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="multi-search-5" placeholder="Filtro 5..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#1e2227] border border-[#3c424b] rounded text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
             </div>
         </section>
 
         <section id="admin-quick-create-panel" class="hidden dw-card">
             <div class="dw-card-header px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#e2e6ec]">
-                    <i class="fa-solid fa-table-list text-[#1da1f2]"></i>
+                    <i class="fa-solid fa-table-list text-[#78b242]"></i>
                     <span>CARGA RÁPIDA / EXCEL (SIN DUPLICADOS POR CÓDIGO)</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -362,9 +291,9 @@
                         <input type="file" id="import-excel-input" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleExcelImport(event)">
                     </label>
                     <button type="button" onclick="addDraftRow()" class="px-2.5 py-1 rounded bg-[#32373e] hover:bg-[#3c424b] border border-[#464d57] text-[#e2e6ec] text-xs font-medium transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-plus text-[#1da1f2]"></i> Agregar fila
+                        <i class="fa-solid fa-plus text-[#78b242]"></i> Agregar fila
                     </button>
-                    <button type="button" onclick="saveAllProgress()" class="px-3 py-1 rounded bg-[#1da1f2] hover:bg-[#1488d1] text-white text-xs font-semibold transition flex items-center gap-1.5">
+                    <button type="button" onclick="saveAllProgress()" class="px-3 py-1 rounded bg-[#78b242] hover:bg-[#64983a] text-white text-xs font-semibold transition flex items-center gap-1.5">
                         <i class="fa-solid fa-floppy-disk"></i> Guardar cambios
                     </button>
                 </div>
@@ -375,18 +304,16 @@
         <section class="dw-card overflow-hidden">
             <div class="dw-card-header px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-[#e2e6ec]">COMPONENTES CAD (.IAM / .IPT / .STL / IMÁGENES) • AGRUPADOS POR CATEGORÍA</span>
-                    <span id="pending-changes-badge" class="hidden px-2 py-0.5 rounded bg-[#1da1f2]/20 border border-[#1da1f2]/50 text-[#69c3fa] font-mono text-[10px]">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[#e2e6ec]">ITEMS</span>
+                    <span id="pending-changes-badge" class="hidden px-2 py-0.5 rounded bg-[#78b242]/20 border border-[#78b242]/50 text-[#a6d277] font-mono text-[10px]">
                         0 cambio(s) pendiente(s)
                     </span>
                 </div>
                 <div class="flex items-center gap-3">
-                    <button type="button" onclick="toggleAllCategories()" class="text-[11px] font-mono text-[#1da1f2] hover:text-[#69c3fa] transition">
-                        Expandir / Colapsar todo
+                    <button type="button" id="toggle-all-cats-btn" onclick="toggleAllCategories()" class="px-3 py-1 rounded bg-[#78b242] hover:bg-[#64983a] text-white text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-angles-up text-[10px]"></i>
+                        <span>Compactar</span>
                     </button>
-                    <p class="hidden sm:block text-[11px] text-[#9aa2ad]">
-                        Clic en fila para resaltar • Arrastra <code class="text-[#1da1f2]">.iam/.ipt</code> o <code class="text-white">.stl</code> • Clic en foto para ampliar
-                    </p>
                 </div>
             </div>
 
@@ -498,8 +425,9 @@
                     </span>
                 </div>
                 <div class="flex items-center gap-3">
-                    <button type="button" onclick="dwcToggleAllCategories()" class="text-[11px] font-mono text-[#1da1f2] hover:text-[#69c3fa] transition">
-                        Expandir / Colapsar todo
+                    <button type="button" id="dwc-toggle-all-btn" onclick="dwcToggleAllCategories()" class="px-3 py-1 rounded bg-[#1da1f2] hover:bg-[#1488d1] text-white text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-angles-up text-[10px]"></i>
+                        <span>Compactar</span>
                     </button>
                     <p class="hidden sm:block text-[11px] text-[#9aa2ad]">
                         Clic en fila para resaltar • Clic en foto para ampliar • Admin: <code class="text-[#1da1f2]">+</code> o arrastrá imágenes sobre la fila
@@ -562,7 +490,7 @@
 
                 <div class="flex items-center gap-1.5">
                     <button type="button" id="stl-wireframe-btn" onclick="toggleStlWireframe()" class="px-2.5 py-1 rounded bg-[#2b3038] hover:bg-[#363c46] border border-[#404752] text-xs text-[#e2e6ec] transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-border-all text-[#1da1f2]"></i>
+                        <i class="fa-solid fa-border-all text-[#78b242]"></i>
                         <span>Alámbrico</span>
                     </button>
                     <button type="button" onclick="resetStlCameraView()" class="px-2.5 py-1 rounded bg-[#2b3038] hover:bg-[#363c46] border border-[#404752] text-xs text-[#e2e6ec] transition flex items-center gap-1.5">
@@ -580,7 +508,7 @@
                 <div id="stl-canvas-host" class="w-full h-full min-h-[380px] sm:min-h-[480px]"></div>
 
                 <div id="stl-viewer-loading" class="hidden absolute inset-0 bg-[#14171b]/85 flex flex-col items-center justify-center gap-2 text-xs text-[#cfd5de]">
-                    <i class="fa-solid fa-circle-notch fa-spin text-[#1da1f2] text-lg"></i>
+                    <i class="fa-solid fa-circle-notch fa-spin text-[#78b242] text-lg"></i>
                     <span>Cargando modelo 3D...</span>
                 </div>
 
@@ -612,11 +540,11 @@
                 </button>
             </div>
             <div class="relative bg-[#14171b] flex-1 min-h-[320px] sm:min-h-[460px] flex items-center justify-center p-4 select-none overflow-hidden">
-                <button type="button" id="image-viewer-prev" onclick="navigateImageViewer(-1)" title="Anterior" class="hidden absolute left-3 z-10 w-9 h-9 rounded bg-[#23272c]/90 hover:bg-[#1da1f2] border border-[#3a4048] text-white flex items-center justify-center transition">
+                <button type="button" id="image-viewer-prev" onclick="navigateImageViewer(-1)" title="Anterior" class="hidden absolute left-3 z-10 w-9 h-9 rounded bg-[#23272c]/90 hover:bg-[#78b242] border border-[#3a4048] text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-chevron-left text-xs"></i>
                 </button>
                 <img id="image-viewer-img" src="" alt="Vista previa" class="max-w-full max-h-[72vh] object-contain rounded shadow-lg">
-                <button type="button" id="image-viewer-next" onclick="navigateImageViewer(1)" title="Siguiente" class="hidden absolute right-3 z-10 w-9 h-9 rounded bg-[#23272c]/90 hover:bg-[#1da1f2] border border-[#3a4048] text-white flex items-center justify-center transition">
+                <button type="button" id="image-viewer-next" onclick="navigateImageViewer(1)" title="Siguiente" class="hidden absolute right-3 z-10 w-9 h-9 rounded bg-[#23272c]/90 hover:bg-[#78b242] border border-[#3a4048] text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-chevron-right text-xs"></i>
                 </button>
             </div>
@@ -633,7 +561,7 @@
             <h4 class="text-sm font-bold text-white">Ya existen archivos cargados</h4>
             <p id="file-conflict-message" class="text-xs text-[#aeb6c2] mt-1.5"></p>
             <div class="flex flex-wrap gap-2 mt-5">
-                <button type="button" id="conflict-add-btn" class="flex-1 py-2 px-3 rounded bg-[#1da1f2] hover:bg-[#1488d1] text-xs font-semibold text-white transition">
+                <button type="button" id="conflict-add-btn" class="flex-1 py-2 px-3 rounded bg-[#78b242] hover:bg-[#64983a] text-xs font-semibold text-white transition">
                     Agregar
                 </button>
                 <button type="button" id="conflict-replace-btn" class="flex-1 py-2 px-3 rounded bg-amber-600 hover:bg-amber-500 text-xs font-semibold text-white transition">
@@ -651,11 +579,11 @@
         <div class="bg-[#272b30] border border-[#3a4048] rounded shadow-2xl w-full max-w-sm p-5 text-center">
             <h3 class="text-sm font-bold uppercase tracking-wider text-white">Acceso Administrador</h3>
             <form onsubmit="verifyAdminPassword(event)" class="mt-3.5 space-y-3">
-                <input type="password" id="admin-password-input" placeholder="Contraseña" required class="w-full px-3 py-2 bg-[#1e2227] border border-[#3e454e] rounded text-xs text-white text-center focus:outline-none focus:border-[#1da1f2]">
+                <input type="password" id="admin-password-input" placeholder="Contraseña" required class="w-full px-3 py-2 bg-[#1e2227] border border-[#3e454e] rounded text-xs text-white text-center focus:outline-none focus:border-[#78b242]">
                 <p id="auth-error-msg" class="hidden text-xs text-red-400">Contraseña incorrecta.</p>
                 <div class="flex gap-2 pt-1">
                     <button type="button" onclick="closeAuthModal()" class="flex-1 py-2 rounded bg-[#32373e] text-xs font-medium text-[#d5dbe2]">Cancelar</button>
-                    <button type="submit" class="flex-1 py-2 rounded bg-[#1da1f2] hover:bg-[#1488d1] text-white font-semibold text-xs">Desbloquear</button>
+                    <button type="submit" class="flex-1 py-2 rounded bg-[#78b242] hover:bg-[#64983a] text-white font-semibold text-xs">Desbloquear</button>
                 </div>
             </form>
         </div>
@@ -775,8 +703,8 @@
             }
             const btn = document.getElementById('stl-wireframe-btn');
             if (btn) {
-                btn.classList.toggle('border-[#1da1f2]', viewerState.wireframe);
-                btn.classList.toggle('text-[#8fd2fc]', viewerState.wireframe);
+                btn.classList.toggle('border-[#78b242]', viewerState.wireframe);
+                btn.classList.toggle('text-[#b4da8c]', viewerState.wireframe);
             }
         };
 
@@ -819,7 +747,7 @@
             metaEl.textContent = 'Cargando geometría STL...';
             dimsEl.textContent = '';
             if (wireBtn) {
-                wireBtn.classList.remove('border-[#1da1f2]', 'text-[#8fd2fc]');
+                wireBtn.classList.remove('border-[#78b242]', 'text-[#b4da8c]');
             }
 
             errorEl.classList.add('hidden');
@@ -946,9 +874,9 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                const aiSidebar = document.getElementById('ai-right-sidebar');
-                if (aiSidebar && !aiSidebar.classList.contains('translate-x-full') && typeof window.closeAiSidebar === 'function') {
-                    window.closeAiSidebar();
+                const sideMenu = document.getElementById('side-menu');
+                if (sideMenu && !sideMenu.classList.contains('translate-x-full') && typeof window.closeSideMenu === 'function') {
+                    window.closeSideMenu();
                     return;
                 }
                 const stlModal = document.getElementById('stl-viewer-modal');
@@ -1003,7 +931,7 @@
         let confirmCallback = null;
         let savedPopupTimer = null;
         let filterDebounceTimer = null;
-        let aiSidebarOpen = false;
+        let sideMenuOpen = false;
 
         let imageViewerState = {
             partId: null,
@@ -1017,566 +945,30 @@
         const inFlightDownloads = new Map();
 
         /* =========================================================================
-           MENÚ LATERAL DERECHO E INTELIGENCIA ARTIFICIAL DE FERRETERÍA CAD
+           MENÚ LATERAL
            ========================================================================= */
 
-        const AI_DOMAIN_GROUPS = [
-            {
-                key: 'herraje',
-                triggers: ['herraje', 'herrajes', 'fijacion', 'fijaciones', 'accesorio', 'accesorios', 'sujecion', 'sujeciones'],
-                relatedTerms: [
-                    'herraje', 'herrajes', 'bisagra', 'bisagras', 'cerradura', 'cerraduras',
-                    'cierre', 'cierres', 'manija', 'manijas', 'picaporte', 'pasador', 'pasadores',
-                    'pestillo', 'falleba', 'traba', 'trabas', 'guia', 'guias', 'corredera', 'correderas',
-                    'escuadra', 'escuadras', 'soporte', 'soportes', 'tornillo', 'tornillos',
-                    'tuerca', 'tuercas', 'arandela', 'arandelas', 'bulon', 'bulones', 'perno', 'pernos',
-                    'remache', 'remaches', 'anclaje', 'grampa', 'grampas', 'abrazadera', 'fijacion',
-                    'burlete', 'burletes', 'tope', 'topes', 'pata', 'patas', 'regaton', 'regatones'
-                ]
-            },
-            {
-                key: 'cerradura',
-                triggers: ['cerradura', 'cerraduras', 'cierre', 'cierres', 'llave', 'llaves', 'traba'],
-                relatedTerms: ['cerradura', 'cerraduras', 'cierre', 'cierres', 'llave', 'tambor', 'leva', 'traba', 'falleba', 'pestillo']
-            },
-            {
-                key: 'bisagra',
-                triggers: ['bisagra', 'bisagras', 'pivote', 'pivotes', 'articulacion'],
-                relatedTerms: ['bisagra', 'bisagras', 'pivote', 'perno', 'eje', 'puerta']
-            },
-            {
-                key: 'tornilleria',
-                triggers: ['tornillo', 'tornillos', 'tornilleria', 'tuerca', 'bulon', 'bulones', 'perno', 'fijacion'],
-                relatedTerms: ['tornillo', 'tornillos', 'tuerca', 'tuercas', 'arandela', 'arandelas', 'bulon', 'bulones', 'perno', 'allen', 'freza', 'autoperforante', 'remache']
-            },
-            {
-                key: 'guia',
-                triggers: ['guia', 'guias', 'corredera', 'correderas', 'riel', 'rieles', 'bandeja'],
-                relatedTerms: ['guia', 'guias', 'corredera', 'correderas', 'riel', 'rieles', 'telescopica', 'bandeja', 'perfil']
-            }
-        ];
-
-        const AI_STOPWORDS = new Set([
-            'que', 'cual', 'cuales', 'como', 'donde', 'quien', 'cuando', 'cuanto', 'cuantos',
-            'se', 'usa', 'usan', 'utiliza', 'utilizan', 'lleva', 'llevan', 'tiene', 'tienen',
-            'en', 'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'de', 'del', 'al',
-            'para', 'por', 'con', 'sin', 'sobre', 'entre', 'y', 'o', 'a', 'es', 'son', 'esta',
-            'este', 'esta', 'estos', 'estas', 'necesito', 'saber', 'decime', 'dime', 'mostrar',
-            'mostrame', 'buscar', 'busca', 'item', 'items', 'pieza', 'piezas', 'modelo', 'modelos'
-        ]);
-
-        function openAiSidebar() {
-            const sidebar = document.getElementById('ai-right-sidebar');
-            const backdrop = document.getElementById('ai-sidebar-backdrop');
-            if (!sidebar || !backdrop) return;
-            aiSidebarOpen = true;
+        function openSideMenu() {
+            const menu = document.getElementById('side-menu');
+            const backdrop = document.getElementById('side-menu-backdrop');
+            if (!menu || !backdrop) return;
+            sideMenuOpen = true;
             backdrop.classList.remove('hidden');
-            sidebar.classList.remove('translate-x-full');
-            const messagesEl = document.getElementById('ai-chat-messages');
-            if (messagesEl && messagesEl.children.length === 0) {
-                renderAiWelcomeMessage();
-            }
-            setTimeout(() => {
-                const inp = document.getElementById('ai-question-input');
-                if (inp) inp.focus();
-            }, 180);
+            menu.classList.remove('translate-x-full');
         }
 
-        function closeAiSidebar() {
-            const sidebar = document.getElementById('ai-right-sidebar');
-            const backdrop = document.getElementById('ai-sidebar-backdrop');
-            if (!sidebar || !backdrop) return;
-            aiSidebarOpen = false;
-            sidebar.classList.add('translate-x-full');
+        function closeSideMenu() {
+            const menu = document.getElementById('side-menu');
+            const backdrop = document.getElementById('side-menu-backdrop');
+            if (!menu || !backdrop) return;
+            sideMenuOpen = false;
+            menu.classList.add('translate-x-full');
             backdrop.classList.add('hidden');
         }
 
-        function toggleAiSidebar() {
-            if (aiSidebarOpen) closeAiSidebar();
-            else openAiSidebar();
-        }
-
-        function clearAiChat() {
-            const messagesEl = document.getElementById('ai-chat-messages');
-            if (messagesEl) {
-                messagesEl.innerHTML = '';
-                renderAiWelcomeMessage();
-            }
-        }
-
-        function renderAiWelcomeMessage() {
-            appendAiAssistantBubble(`
-                <p class="text-[#e2e6ec] leading-relaxed">
-                    Hola. Puedo analizar las <strong>etiquetas</strong>, descripciones, categorías, inconsistencias y archivos CAD del catálogo para responder consultas técnicas.
-                </p>
-                <p class="text-[#9aa2ad] mt-1.5 text-[11px]">
-                    Probá preguntando por ejemplo: <span class="text-[#69c3fa] font-mono">"¿Qué herraje se usa en el rack 400 x 800?"</span>
-                </p>
-            `);
-        }
-
-        function askSampleAiQuestion(text) {
-            const inp = document.getElementById('ai-question-input');
-            if (inp) inp.value = text;
-            processAiUserQuestion(text);
-        }
-
-        function handleAiFormSubmit(event) {
-            if (event) event.preventDefault();
-            const inp = document.getElementById('ai-question-input');
-            if (!inp) return;
-            const question = inp.value.trim();
-            if (!question) return;
-            inp.value = '';
-            processAiUserQuestion(question);
-        }
-
-        function appendAiUserBubble(text) {
-            const messagesEl = document.getElementById('ai-chat-messages');
-            if (!messagesEl) return;
-            const wrapper = document.createElement('div');
-            wrapper.className = 'flex justify-end';
-            wrapper.innerHTML = `
-                <div class="max-w-[88%] rounded-lg rounded-tr-sm bg-[#1da1f2]/20 border border-[#1da1f2]/50 px-3 py-2 text-[#e6eef8] leading-relaxed">
-                    ${escapeHTML(text)}
-                </div>
-            `;
-            messagesEl.appendChild(wrapper);
-            messagesEl.scrollTop = messagesEl.scrollHeight;
-        }
-
-        function appendAiAssistantBubble(innerHTML) {
-            const messagesEl = document.getElementById('ai-chat-messages');
-            if (!messagesEl) return;
-            const wrapper = document.createElement('div');
-            wrapper.className = 'flex items-start gap-2';
-            wrapper.innerHTML = `
-                <span class="w-6 h-6 rounded bg-[#252a32] border border-[#3a424e] text-[#1da1f2] flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fa-solid fa-robot text-[10px]"></i>
-                </span>
-                <div class="flex-1 min-w-0 rounded-lg rounded-tl-sm bg-[#232830] border border-[#353c47] px-3 py-2.5 text-[#dce3ec] leading-relaxed">
-                    ${innerHTML}
-                </div>
-            `;
-            messagesEl.appendChild(wrapper);
-            messagesEl.scrollTop = messagesEl.scrollHeight;
-        }
-
-        function extractDimensionPatterns(normQuestion) {
-            const patterns = [];
-            const dimRegex = /(\d+(?:[.,]\d+)?)\s*[x*×]\s*(\d+(?:[.,]\d+)?)(?:\s*[x*×]\s*(\d+(?:[.,]\d+)?))?/gi;
-            let match;
-            while ((match = dimRegex.exec(normQuestion)) !== null) {
-                const a = match[1].replace(',', '.');
-                const b = match[2].replace(',', '.');
-                const c = match[3] ? match[3].replace(',', '.') : null;
-                if (c) {
-                    patterns.push({
-                        raw: `${a} x ${b} x ${c}`,
-                        variants: [`${a}x${b}x${c}`, `${a} x ${b} x ${c}`, `${a}*${b}*${c}`],
-                        numbers: [a, b, c]
-                    });
-                } else {
-                    patterns.push({
-                        raw: `${a} x ${b}`,
-                        variants: [`${a}x${b}`, `${a} x ${b}`, `${a}*${b}`, `${b}x${a}`, `${b} x ${a}`],
-                        numbers: [a, b]
-                    });
-                }
-            }
-            return patterns;
-        }
-
-        function parseAiQueryIntent(rawQuestion) {
-            const norm = normalizeText(rawQuestion);
-            const dimensions = extractDimensionPatterns(norm);
-
-            const activeDomainGroups = [];
-            const domainTriggerWords = new Set();
-            for (const grp of AI_DOMAIN_GROUPS) {
-                const hit = grp.triggers.some(t => new RegExp(`\\b${t}\\b`, 'i').test(norm));
-                if (hit) {
-                    activeDomainGroups.push(grp);
-                    grp.triggers.forEach(t => domainTriggerWords.add(t));
-                }
-            }
-
-            const rawTokens = norm
-                .replace(/[^a-z0-9._-]+/g, ' ')
-                .split(/\s+/)
-                .map(t => t.trim())
-                .filter(t => t.length >= 2 && !AI_STOPWORDS.has(t));
-
-            const subjectTokens = [];
-            const dimNums = new Set(dimensions.flatMap(d => d.numbers));
-            for (const tok of rawTokens) {
-                if (domainTriggerWords.has(tok)) continue;
-                if (tok === 'x' && dimensions.length > 0) continue;
-                if (dimNums.has(tok)) continue;
-                if (/^\d+x\d+/.test(tok)) continue;
-                subjectTokens.push(tok);
-            }
-
-            const asksInconsistencies = /\b(inconsistencia|inconsistencias|observacion|observaciones|error|errores|problema|problemas)\b/.test(norm);
-
-            return {
-                rawQuestion,
-                norm,
-                dimensions,
-                activeDomainGroups,
-                subjectTokens: Array.from(new Set(subjectTokens)),
-                asksInconsistencies
-            };
-        }
-
-        function getBestModelRouteForPart(part) {
-            if (!part) return null;
-            const iptFiles = getActiveSlotFiles(part, 'ipt');
-            const stlFiles = getActiveSlotFiles(part, 'stl');
-
-            const iamFile = iptFiles.find(f => isIamFileName(f.name));
-            if (iamFile) {
-                return iamFile.storagePath ? `${iamFile.name} (Ruta: ${iamFile.storagePath})` : iamFile.name;
-            }
-            if (iptFiles.length > 0) {
-                const f = iptFiles[0];
-                return f.storagePath ? `${f.name} (Ruta: ${f.storagePath})` : f.name;
-            }
-            if (stlFiles.length > 0) {
-                const f = stlFiles[0];
-                return f.storagePath ? `${f.name} (Ruta: ${f.storagePath})` : f.name;
-            }
-            if ((part.codigo || '').trim()) {
-                return `Código ${part.codigo.trim()}${part.categoria ? ' [' + part.categoria.trim() + ']' : ''}`;
-            }
-            return null;
-        }
-
-        function evaluatePartAgainstIntent(part, intent) {
-            const tags = getActivePartTags(part);
-            const normTags = tags.map(t => ({ raw: t, norm: normalizeText(t) }));
-            const normCode = normalizeText(part.codigo || '');
-            const normDesc = normalizeText(part.descripcion || '');
-            const normCat = normalizeText(part.categoria || '');
-            const normObs = normalizeText(part.observaciones || '');
-            const iptNames = getActiveSlotFiles(part, 'ipt').map(f => f.name);
-            const stlNames = getActiveSlotFiles(part, 'stl').map(f => f.name);
-            const imgNames = getActiveSlotFiles(part, 'img').map(f => f.name);
-            const allFileNamesNorm = normalizeText([...iptNames, ...stlNames, ...imgNames].join(' '));
-
-            const fullCorpus = `${normCode} ${normDesc} ${normCat} ${normObs} ${normTags.map(t => t.norm).join(' ')} ${allFileNamesNorm}`;
-
-            let subjectScore = 0;
-            let matchedSubjectTokens = 0;
-
-            for (const tok of intent.subjectTokens) {
-                let hit = false;
-                if (normCode.includes(tok)) { subjectScore += 14; hit = true; }
-                if (normDesc.includes(tok)) { subjectScore += 12; hit = true; }
-                if (normCat.includes(tok)) { subjectScore += 8; hit = true; }
-                if (normTags.some(t => t.norm.includes(tok))) { subjectScore += 13; hit = true; }
-                if (allFileNamesNorm.includes(tok)) { subjectScore += 9; hit = true; }
-                if (normObs.includes(tok)) { subjectScore += 5; hit = true; }
-                if (hit) matchedSubjectTokens++;
-            }
-
-            let dimensionScore = 0;
-            let matchedDimensions = 0;
-            for (const dim of intent.dimensions) {
-                const exactVariantHit = dim.variants.some(v => fullCorpus.includes(v));
-                const allNumbersHit = dim.numbers.every(n => new RegExp(`\\b${n}\\b`).test(fullCorpus));
-                if (exactVariantHit) {
-                    dimensionScore += 28;
-                    matchedDimensions++;
-                } else if (allNumbersHit) {
-                    dimensionScore += 18;
-                    matchedDimensions++;
-                }
-            }
-
-            const matchedDomainTags = [];
-            const matchedDomainFields = [];
-            let domainScore = 0;
-
-            for (const grp of intent.activeDomainGroups) {
-                for (const tagObj of normTags) {
-                    const hasTerm = grp.relatedTerms.some(term => tagObj.norm.includes(term));
-                    if (hasTerm && !matchedDomainTags.includes(tagObj.raw)) {
-                        matchedDomainTags.push(tagObj.raw);
-                        domainScore += 24;
-                    }
-                }
-
-                for (const term of grp.relatedTerms) {
-                    const rx = new RegExp(`\\b${term}\\b`, 'i');
-                    if (rx.test(normDesc)) {
-                        if (!matchedDomainFields.includes(`Descripción: "${part.descripcion}"`)) {
-                            matchedDomainFields.push(`Descripción: "${part.descripcion}"`);
-                        }
-                        domainScore += 10;
-                    }
-                    if (rx.test(normCat)) {
-                        if (!matchedDomainFields.includes(`Categoría: "${part.categoria}"`)) {
-                            matchedDomainFields.push(`Categoría: "${part.categoria}"`);
-                        }
-                        domainScore += 8;
-                    }
-                    if (rx.test(normObs)) {
-                        if (!matchedDomainFields.includes(`Inconsistencia: "${part.observaciones}"`)) {
-                            matchedDomainFields.push(`Inconsistencia: "${part.observaciones}"`);
-                        }
-                        domainScore += 7;
-                    }
-                    if (rx.test(allFileNamesNorm)) {
-                        const matchingFile = [...iptNames, ...stlNames].find(fn => rx.test(normalizeText(fn)));
-                        if (matchingFile && !matchedDomainFields.includes(`Archivo: "${matchingFile}"`)) {
-                            matchedDomainFields.push(`Archivo: "${matchingFile}"`);
-                        }
-                        domainScore += 8;
-                    }
-                }
-            }
-
-            const hasSubjectRequirement = intent.subjectTokens.length > 0 || intent.dimensions.length > 0;
-            const subjectMatched =
-                (intent.dimensions.length > 0 && matchedDimensions > 0 && (intent.subjectTokens.length === 0 || matchedSubjectTokens > 0)) ||
-                (intent.dimensions.length === 0 && intent.subjectTokens.length > 0 && matchedSubjectTokens >= Math.min(intent.subjectTokens.length, 1));
-
-            const hasDomainAnswer = matchedDomainTags.length > 0 || matchedDomainFields.length > 0;
-
-            return {
-                part,
-                tags,
-                subjectScore,
-                dimensionScore,
-                domainScore,
-                totalScore: subjectScore + dimensionScore + domainScore,
-                hasSubjectRequirement,
-                subjectMatched,
-                hasDomainAnswer,
-                matchedDomainTags,
-                matchedDomainFields
-            };
-        }
-
-        function filterCatalogFromAi(queryStr) {
-            if (!queryStr) return;
-            clearMultiSearch();
-            const inp1 = document.getElementById('multi-search-1');
-            if (inp1) {
-                inp1.value = queryStr;
-                renderPartsTable();
-            }
-            const target = allParts.find(p => normalizeCodeKey(p.codigo) === normalizeCodeKey(queryStr));
-            if (target) {
-                const catKey = getCategoryKey(target);
-                if (collapsedCategories.has(catKey)) {
-                    collapsedCategories.delete(catKey);
-                    renderPartsTable();
-                }
-                selectPartRow(target.id);
-                const rowEl = document.querySelector(`tr[data-part-id="${target.id}"]`);
-                if (rowEl) rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        }
-
-        function buildAiPartActionButtonsHTML(part) {
-            const safeCode = escapeHTML(part.codigo || '');
-            const hasStl = partHasSlotFile(part, 'stl');
-            return `
-                <div class="flex flex-wrap items-center gap-1.5 mt-2 pt-1.5 border-t border-[#323944]">
-                    ${part.codigo ? `
-                        <button
-                            type="button"
-                            onclick="filterCatalogFromAi('${safeCode.replace(/'/g, "\\'")}')"
-                            class="px-2 py-0.5 rounded bg-[#1da1f2]/20 hover:bg-[#1da1f2]/35 border border-[#1da1f2]/60 text-[#7cccfb] font-mono text-[10px] transition flex items-center gap-1"
-                        >
-                            <i class="fa-solid fa-magnifying-glass"></i> Ver en tabla (${safeCode})
-                        </button>
-                    ` : ''}
-                    ${hasStl ? `
-                        <button
-                            type="button"
-                            onclick="window.openStlViewerModal('${part.id}')"
-                            class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 border border-white/40 text-white font-mono text-[10px] transition flex items-center gap-1"
-                        >
-                            <i class="fa-solid fa-cube"></i> Ver 3D (.stl)
-                        </button>
-                    ` : ''}
-                </div>
-            `;
-        }
-
-        function processAiUserQuestion(question) {
-            appendAiUserBubble(question);
-
-            if (!allParts || allParts.length === 0) {
-                appendAiAssistantBubble(`
-                    <p class="text-amber-300">
-                        El ítem que estás buscando no tiene los datos necesarios para responderte, buscalo en el modelo y cargalos acá para la próxima vez.
-                    </p>
-                `);
-                return;
-            }
-
-            const intent = parseAiQueryIntent(question);
-
-            // Caso especial: consulta sobre inconsistencias
-            if (intent.asksInconsistencies && intent.subjectTokens.length === 0 && intent.dimensions.length === 0 && intent.activeDomainGroups.length === 0) {
-                const withObs = allParts.filter(partHasObservations);
-                if (withObs.length === 0) {
-                    appendAiAssistantBubble(`<p>Actualmente no hay ítems registrados con inconsistencias en el catálogo.</p>`);
-                    return;
-                }
-                const listHTML = withObs.slice(0, 8).map(p => `
-                    <div class="p-2 rounded bg-[#1a1e24] border border-red-400/40">
-                        <div class="font-mono text-[11px] font-semibold text-[#1da1f2]">${escapeHTML(p.codigo || 'SIN CÓDIGO')} <span class="text-[#9aa2ad] font-sans font-normal">— ${escapeHTML(p.descripcion || '')}</span></div>
-                        <div class="text-[11px] text-red-200 mt-0.5">${escapeHTML(p.observaciones)}</div>
-                        ${buildAiPartActionButtonsHTML(p)}
-                    </div>
-                `).join('');
-                appendAiAssistantBubble(`
-                    <p class="mb-2">Encontré <strong>${withObs.length}</strong> ítem(s) con inconsistencias cargadas:</p>
-                    <div class="space-y-2">${listHTML}</div>
-                `);
-                return;
-            }
-
-            const evaluations = allParts.map(p => evaluatePartAgainstIntent(p, intent));
-
-            // 1. Si la pregunta menciona un dominio (ej: "herraje") Y un modelo/objeto (ej: "rack 400 x 800")
-            if (intent.activeDomainGroups.length > 0 && intent.hasSubjectRequirement) {
-                const subjectCandidates = evaluations
-                    .filter(ev => ev.subjectMatched)
-                    .sort((a, b) => (b.subjectScore + b.dimensionScore) - (a.subjectScore + a.dimensionScore));
-
-                // Verificar si el modelo encontrado tiene datos/etiquetas de herraje en sí mismo o en ítems asociados
-                const candidatesWithDomain = subjectCandidates.filter(ev => ev.hasDomainAnswer);
-
-                // También buscar ítems de herrajes sueltos que hagan referencia al modelo en sus etiquetas o descripción
-                const crossReferencedItems = evaluations.filter(ev =>
-                    !subjectCandidates.some(sc => sc.part.id === ev.part.id) &&
-                    ev.hasDomainAnswer &&
-                    (ev.subjectScore > 0 || ev.dimensionScore > 0)
-                );
-
-                if (candidatesWithDomain.length > 0 || crossReferencedItems.length > 0) {
-                    const combined = [...candidatesWithDomain, ...crossReferencedItems]
-                        .sort((a, b) => b.totalScore - a.totalScore)
-                        .slice(0, 5);
-
-                    const cardsHTML = combined.map(ev => {
-                        const p = ev.part;
-                        const tagsBadgeHTML = ev.tags.length > 0
-                            ? `<div class="flex flex-wrap gap-1 mt-1.5">${ev.tags.map(t => {
-                                const isHighlighted = ev.matchedDomainTags.includes(t);
-                                return `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono ${isHighlighted ? 'bg-emerald-500/20 border border-emerald-400/70 text-emerald-200 font-semibold' : 'bg-[#15181c] border border-[#343b46] text-[#aeb6c2]'}">${escapeHTML(t)}</span>`;
-                            }).join('')}</div>`
-                            : '';
-
-                        const evidenceHTML = ev.matchedDomainFields.length > 0
-                            ? `<ul class="mt-1.5 space-y-0.5 text-[11px] text-[#cfd5de] list-disc list-inside">${ev.matchedDomainFields.map(f => `<li>${escapeHTML(f)}</li>`).join('')}</ul>`
-                            : '';
-
-                        return `
-                            <div class="p-2.5 rounded bg-[#1a1e24] border border-[#363e4a]">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="font-mono text-xs font-bold text-[#1da1f2]">${escapeHTML(p.codigo || 'SIN CÓDIGO')}</span>
-                                    ${p.categoria ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#252a32] text-[#9aa2ad]">${escapeHTML(p.categoria)}</span>` : ''}
-                                </div>
-                                ${p.descripcion ? `<p class="text-xs text-white font-medium mt-0.5">${escapeHTML(p.descripcion)}</p>` : ''}
-                                ${evidenceHTML}
-                                ${tagsBadgeHTML}
-                                ${buildAiPartActionButtonsHTML(p)}
-                            </div>
-                        `;
-                    }).join('');
-
-                    appendAiAssistantBubble(`
-                        <p class="mb-2 text-[#e6eef8]">Según las <strong>etiquetas</strong> y datos registrados en el catálogo, encontré esta información relacionada:</p>
-                        <div class="space-y-2">${cardsHTML}</div>
-                    `);
-                    return;
-                }
-
-                // Se encontró el modelo (ej. rack 400 x 800), pero NO tiene etiquetas ni datos de herrajes cargados
-                if (subjectCandidates.length > 0) {
-                    const bestModel = subjectCandidates[0].part;
-                    const modelRoute = getBestModelRouteForPart(bestModel);
-                    const routeText = modelRoute ? ` <strong>${escapeHTML(modelRoute)}</strong>` : '';
-
-                    appendAiAssistantBubble(`
-                        <p class="text-amber-200 leading-relaxed">
-                            El ítem que estás buscando no tiene los datos necesarios para responderte, buscalo en el modelo:${routeText} y cargalos acá para la próxima vez.
-                        </p>
-                        ${buildAiPartActionButtonsHTML(bestModel)}
-                    `);
-                    return;
-                }
-
-                // No se encontró ni siquiera el modelo en el catálogo
-                appendAiAssistantBubble(`
-                    <p class="text-amber-200 leading-relaxed">
-                        El ítem que estás buscando no tiene los datos necesarios para responderte, buscalo en el modelo y cargalos acá para la próxima vez.
-                    </p>
-                `);
-                return;
-            }
-
-            // 2. Búsqueda general por coincidencia en etiquetas, código, descripción o categoría
-            const generalMatches = evaluations
-                .filter(ev => ev.totalScore > 0)
-                .sort((a, b) => b.totalScore - a.totalScore);
-
-            if (generalMatches.length === 0) {
-                appendAiAssistantBubble(`
-                    <p class="text-amber-200 leading-relaxed">
-                        El ítem que estás buscando no tiene los datos necesarios para responderte, buscalo en el modelo y cargalos acá para la próxima vez.
-                    </p>
-                `);
-                return;
-            }
-
-            const topMatches = generalMatches.slice(0, 5);
-            const hasUsefulInfo = topMatches.some(ev => ev.tags.length > 0 || (ev.part.descripcion || '').trim() !== '' || ev.hasDomainAnswer);
-
-            if (!hasUsefulInfo) {
-                const bestModel = topMatches[0].part;
-                const modelRoute = getBestModelRouteForPart(bestModel);
-                const routeText = modelRoute ? ` <strong>${escapeHTML(modelRoute)}</strong>` : '';
-                appendAiAssistantBubble(`
-                    <p class="text-amber-200 leading-relaxed">
-                        El ítem que estás buscando no tiene los datos necesarios para responderte, buscalo en el modelo:${routeText} y cargalos acá para la próxima vez.
-                    </p>
-                    ${buildAiPartActionButtonsHTML(bestModel)}
-                `);
-                return;
-            }
-
-            const cardsHTML = topMatches.map(ev => {
-                const p = ev.part;
-                const tagsHTML = ev.tags.length > 0
-                    ? `<div class="flex flex-wrap gap-1 mt-1.5">${ev.tags.map(t => `<span class="px-1.5 py-0.5 rounded bg-[#15181c] border border-[#343b46] text-[#cfe0f5] font-mono text-[10px]">${escapeHTML(t)}</span>`).join('')}</div>`
-                    : `<p class="text-[10px] text-[#7c8591] italic mt-1">Sin etiquetas cargadas</p>`;
-
-                return `
-                    <div class="p-2.5 rounded bg-[#1a1e24] border border-[#363e4a]">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-mono text-xs font-bold text-[#1da1f2]">${escapeHTML(p.codigo || 'SIN CÓDIGO')}</span>
-                            ${p.categoria ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#252a32] text-[#9aa2ad]">${escapeHTML(p.categoria)}</span>` : ''}
-                        </div>
-                        ${p.descripcion ? `<p class="text-xs text-white font-medium mt-0.5">${escapeHTML(p.descripcion)}</p>` : ''}
-                        ${p.observaciones ? `<p class="text-[11px] text-red-300 mt-1">Inconsistencia: ${escapeHTML(p.observaciones)}</p>` : ''}
-                        ${tagsHTML}
-                        ${buildAiPartActionButtonsHTML(p)}
-                    </div>
-                `;
-            }).join('');
-
-            appendAiAssistantBubble(`
-                <p class="mb-2">Esto es lo que encontré en el catálogo relacionado con tu consulta:</p>
-                <div class="space-y-2">${cardsHTML}</div>
-            `);
+        function toggleSideMenu() {
+            if (sideMenuOpen) closeSideMenu();
+            else openSideMenu();
         }
 
         /* =========================================================================
@@ -1814,13 +1206,13 @@
                         onclick="event.stopPropagation()"
                         onkeydown="handleTagInputKeyDown(event, '${targetId}', ${isDraft})"
                         onblur="commitTagFromInput('${targetId}', ${isDraft}, false)"
-                        class="w-28 bg-[#181c21] border border-[#1da1f2] rounded px-1.5 py-0.5 text-[11px] text-[#e2e6ec] focus:outline-none"
+                        class="w-28 bg-[#181c21] border border-[#78b242] rounded px-1.5 py-0.5 text-[11px] text-[#e2e6ec] focus:outline-none"
                    >`
                 : `<button
                         type="button"
                         onclick="event.stopPropagation(); openInlineTagInput('${targetId}', ${isDraft})"
                         title="Agregar etiqueta"
-                        class="w-6 h-6 rounded bg-[#1e2227] hover:bg-[#32373e] border border-[#3e454e] hover:border-[#1da1f2] text-[#1da1f2] flex items-center justify-center shrink-0 transition"
+                        class="w-6 h-6 rounded bg-[#1e2227] hover:bg-[#32373e] border border-[#3e454e] hover:border-[#78b242] text-[#78b242] flex items-center justify-center shrink-0 transition"
                    >
                         <i class="fa-solid fa-plus text-[10px]"></i>
                    </button>`;
@@ -1847,7 +1239,7 @@
                         type="button"
                         onclick="event.stopPropagation(); selectPartRow('${part.id}'); toggleExpandedInfoRow('${part.id}')"
                         title="Ver etiquetas (${tags.length})"
-                        class="inline-flex items-center justify-center w-6 h-6 rounded bg-[#1da1f2] hover:bg-[#1488d1] text-white shadow-sm transition"
+                        class="inline-flex items-center justify-center w-6 h-6 rounded bg-[#78b242] hover:bg-[#64983a] text-white shadow-sm transition"
                     >
                         <i class="fa-solid fa-file-lines text-[11px]"></i>
                     </button>
@@ -1866,7 +1258,7 @@
                         type="button"
                         onclick="event.stopPropagation(); toggleExpandedInfoRow('${part.id}')"
                         title="Ocultar etiquetas"
-                        class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#1da1f2] hover:bg-[#1488d1] text-white text-[11px] font-mono font-semibold shadow-sm transition"
+                        class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#78b242] hover:bg-[#64983a] text-white text-[11px] font-mono font-semibold shadow-sm transition"
                     >
                         <i class="fa-solid fa-file-lines text-[10px]"></i>
                         <span>${tags.length}</span>
@@ -2389,7 +1781,7 @@
             if (hasMultiple) {
                 thumbsEl.classList.remove('hidden');
                 thumbsEl.innerHTML = urls.map((u, idx) => `
-                    <button type="button" onclick="selectImageViewerIndex(${idx})" class="w-12 h-12 rounded overflow-hidden border-2 ${idx === index ? 'border-[#1da1f2]' : 'border-[#3a4048] opacity-65 hover:opacity-100'} transition shrink-0">
+                    <button type="button" onclick="selectImageViewerIndex(${idx})" class="w-12 h-12 rounded overflow-hidden border-2 ${idx === index ? 'border-[#78b242]' : 'border-[#3a4048] opacity-65 hover:opacity-100'} transition shrink-0">
                         <img src="${u}" alt="${escapeHTML(names[idx] || '')}" class="w-full h-full object-cover">
                     </button>
                 `).join('');
@@ -2474,6 +1866,18 @@
                 grouped.forEach(g => collapsedCategories.add(g.key));
             }
             renderPartsTable();
+        }
+
+        function updateToggleAllCategoriesBtn(groups) {
+            const btn = document.getElementById('toggle-all-cats-btn');
+            if (!btn) return;
+            const list = groups || [];
+            const allCollapsed = list.length > 0 && list.every(g => collapsedCategories.has(g.key));
+            btn.innerHTML = allCollapsed
+                ? '<i class="fa-solid fa-angles-down text-[10px]"></i><span>Expandir</span>'
+                : '<i class="fa-solid fa-angles-up text-[10px]"></i><span>Compactar</span>';
+            btn.disabled = list.length === 0;
+            btn.classList.toggle('opacity-50', list.length === 0);
         }
 
         function groupPartsByCategory(partsList) {
@@ -3137,7 +2541,7 @@
             const items = [];
             (pFiles.ipt || []).forEach((f, idx) => {
                 items.push(`
-                    <span title="${escapeHTML(f.name)}" class="relative inline-flex items-center gap-1 pl-2 pr-5 py-0.5 rounded bg-[#1da1f2]/15 border border-[#1da1f2]/60 text-[#8fd2fc] font-mono text-[11px] max-w-[140px]">
+                    <span title="${escapeHTML(f.name)}" class="relative inline-flex items-center gap-1 pl-2 pr-5 py-0.5 rounded bg-[#78b242]/15 border border-[#78b242]/60 text-[#b4da8c] font-mono text-[11px] max-w-[140px]">
                         <i class="fa-solid fa-cube text-[10px] shrink-0"></i>
                         <span class="truncate">${escapeHTML(f.name)}</span>
                         <button type="button" onclick="removeSingleDraftFile('${rowId}', 'ipt', ${idx})" title="Quitar archivo" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-600 hover:bg-red-500 text-white text-[9px] flex items-center justify-center shadow">
@@ -3186,7 +2590,7 @@
                 div.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center bg-[#1e2227] border border-[#353b42] rounded p-2';
                 div.innerHTML = `
                     <div class="lg:col-span-2">
-                        <input type="text" id="draft-code-${row.id}" value="${escapeHTML(row.codigo)}" placeholder="Código #${idx + 1}" oninput="updatePendingChangesIndicator()" class="inline-cell-input font-mono text-[#1da1f2]">
+                        <input type="text" id="draft-code-${row.id}" value="${escapeHTML(row.codigo)}" placeholder="Código #${idx + 1}" oninput="updatePendingChangesIndicator()" class="inline-cell-input font-mono text-[#78b242]">
                     </div>
                     <div class="lg:col-span-2">
                         <input type="text" id="draft-desc-${row.id}" value="${escapeHTML(row.descripcion)}" placeholder="Descripción" oninput="updatePendingChangesIndicator()" class="inline-cell-input">
@@ -3205,7 +2609,7 @@
                             ${chipsHTML || '<span class="text-[11px] text-[#6d7682] font-mono">Sin archivos</span>'}
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <label title="Cargar .iam, .ipt, .stl o imágenes" class="cursor-pointer w-7 h-7 rounded bg-[#272b30] hover:bg-[#32373e] border border-[#3e454e] hover:border-[#1da1f2] text-[#1da1f2] flex items-center justify-center transition">
+                            <label title="Cargar .iam, .ipt, .stl o imágenes" class="cursor-pointer w-7 h-7 rounded bg-[#272b30] hover:bg-[#32373e] border border-[#3e454e] hover:border-[#78b242] text-[#78b242] flex items-center justify-center transition">
                                 <i class="fa-solid fa-plus text-xs"></i>
                                 <input type="file" accept="${ACCEPTED_UPLOAD_EXTENSIONS}" multiple class="hidden" onchange="onDraftFilesSelected('${row.id}', event)">
                             </label>
@@ -3591,7 +2995,7 @@
             iptList.forEach((f, idx) => {
                 const pendingRing = f._isNewUpload ? 'ring-1 ring-amber-400/80' : '';
                 chips.push(`
-                    <span title="${escapeHTML(f.name)}" class="relative inline-flex items-center gap-1 pl-2 pr-5 py-1 rounded bg-[#1da1f2]/15 border border-[#1da1f2]/60 text-[#38b6ff] ${pendingRing} font-mono text-[11px] max-w-[140px]">
+                    <span title="${escapeHTML(f.name)}" class="relative inline-flex items-center gap-1 pl-2 pr-5 py-1 rounded bg-[#78b242]/15 border border-[#78b242]/60 text-[#8fc75a] ${pendingRing} font-mono text-[11px] max-w-[140px]">
                         <i class="fa-solid fa-cube text-[10px] shrink-0"></i>
                         <span class="truncate">${escapeHTML(f.name)}</span>
                         <button type="button" onclick="event.stopPropagation(); removeSingleTableRowFile('${part.id}', 'ipt', ${idx})" title="Eliminar ${escapeHTML(f.name)}" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-600 hover:bg-red-500 text-white text-[9px] flex items-center justify-center shadow">
@@ -3647,8 +3051,8 @@
                 pillClasses = 'bg-white/15 hover:bg-white/25 border-white/75 hover:border-white text-white';
                 iconClasses = 'text-white';
             } else {
-                pillClasses = 'bg-[#1da1f2]/15 hover:bg-[#1da1f2]/30 border-[#1da1f2]/60 hover:border-[#1da1f2] text-[#38b6ff]';
-                iconClasses = 'text-[#1da1f2]';
+                pillClasses = 'bg-[#78b242]/15 hover:bg-[#78b242]/30 border-[#78b242]/60 hover:border-[#78b242] text-[#8fc75a]';
+                iconClasses = 'text-[#78b242]';
             }
 
             const namesTooltip = info.files.map(f => f.name).join('\n');
@@ -3703,7 +3107,7 @@
                     type="button"
                     onclick="event.stopPropagation(); window.openStlViewerModal('${part.id}')"
                     title="Abrir visor 3D del modelo .stl"
-                    class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded bg-[#1da1f2]/20 hover:bg-[#1da1f2]/35 border border-[#1da1f2]/75 hover:border-[#1da1f2] text-[#7cccfb] hover:text-white font-mono text-[11px] font-semibold transition cursor-pointer"
+                    class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded bg-[#78b242]/20 hover:bg-[#78b242]/35 border border-[#78b242]/75 hover:border-[#78b242] text-[#a6d277] hover:text-white font-mono text-[11px] font-semibold transition cursor-pointer"
                 >
                     <i class="fa-solid fa-eye text-[10px]"></i>
                     <span>Ver</span>
@@ -3722,7 +3126,7 @@
                         <label
                             onclick="event.stopPropagation()"
                             title="Cargar archivos (.iam, .ipt, .stl) o imágenes"
-                            class="cursor-pointer w-7 h-7 rounded bg-[#1e2227] hover:bg-[#32373e] border border-[#3e454e] hover:border-[#1da1f2] text-[#1da1f2] flex items-center justify-center shrink-0 ml-auto transition"
+                            class="cursor-pointer w-7 h-7 rounded bg-[#1e2227] hover:bg-[#32373e] border border-[#3e454e] hover:border-[#78b242] text-[#78b242] flex items-center justify-center shrink-0 ml-auto transition"
                         >
                             <i class="fa-solid fa-plus text-xs"></i>
                             <input type="file" accept="${ACCEPTED_UPLOAD_EXTENSIONS}" multiple class="hidden" onchange="onTableRowFilesSelected('${part.id}', event)">
@@ -3791,11 +3195,13 @@
             if (filtered.length === 0) {
                 tbody.innerHTML = '';
                 emptyState.classList.remove('hidden');
+                updateToggleAllCategoriesBtn([]);
                 return;
             }
             emptyState.classList.add('hidden');
 
             const groups = groupPartsByCategory(filtered);
+            updateToggleAllCategoriesBtn(groups);
             const colSpan = isAdmin ? 7 : 6;
             const frag = document.createDocumentFragment();
 
@@ -3809,10 +3215,10 @@
                     <td colspan="${colSpan}" class="py-2 px-3">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <i class="fa-solid ${isCollapsed ? 'fa-chevron-right' : 'fa-chevron-down'} text-[10px] text-[#1da1f2] w-3"></i>
+                                <i class="fa-solid ${isCollapsed ? 'fa-chevron-right' : 'fa-chevron-down'} text-[10px] text-[#78b242] w-3"></i>
                                 <span class="font-semibold text-xs uppercase tracking-wide ${group.isUncategorized ? 'text-[#9aa2ad]' : 'text-[#e6eaef]'}">${escapeHTML(group.label)}</span>
                             </div>
-                            <span class="px-2 py-0.5 rounded bg-[#181c20] border border-[#343a42] font-mono text-[10px] text-[#1da1f2]">
+                            <span class="px-2 py-0.5 rounded bg-[#181c20] border border-[#343a42] font-mono text-[10px] text-[#78b242]">
                                 ${group.items.length}
                             </span>
                         </div>
@@ -3837,7 +3243,7 @@
                         const adminTagsHTML = buildAdminTagsEditorHTML(part.id, getActivePartTags(part), false);
                         tr.innerHTML = `
                             <td class="py-2 px-2.5 whitespace-nowrap">
-                                <input type="text" id="edit-code-${part.id}" value="${escapeHTML(part.codigo)}" class="inline-cell-input font-mono text-[#1da1f2] w-28">
+                                <input type="text" id="edit-code-${part.id}" value="${escapeHTML(part.codigo)}" class="inline-cell-input font-mono text-[#78b242] w-28">
                             </td>
                             <td class="py-2 px-2.5 min-w-[170px]">
                                 <input type="text" id="edit-desc-${part.id}" value="${escapeHTML(part.descripcion)}" class="inline-cell-input">
@@ -3863,7 +3269,7 @@
                     } else {
                         const readInfoHTML = buildReadInfoCellHTML(part);
                         tr.innerHTML = `
-                            <td class="py-2.5 px-3 whitespace-nowrap font-mono text-xs font-semibold text-[#1da1f2] align-top">${escapeHTML(part.codigo)}</td>
+                            <td class="py-2.5 px-3 whitespace-nowrap font-mono text-xs font-semibold text-[#78b242] align-top">${escapeHTML(part.codigo)}</td>
                             <td class="py-2.5 px-3 text-[#e2e6ec] font-medium align-top">${escapeHTML(part.descripcion)}</td>
                             <td class="py-2.5 px-3 whitespace-nowrap text-[#cfd5de] align-top">${escapeHTML(part.categoria)}</td>
                             <td class="py-2.5 px-3 max-w-md align-top ${hasObs ? 'text-red-200 font-medium' : 'text-[#9aa2ad]'}">${escapeHTML(part.observaciones || '—')}</td>
@@ -4038,7 +3444,7 @@
         function showToast(msg) {
             const c = document.getElementById('toast-container');
             const d = document.createElement('div');
-            d.className = 'px-3.5 py-2.5 rounded border bg-[#23272c] border-[#1da1f2]/60 text-[#e2e6ec] shadow-xl text-xs font-medium';
+            d.className = 'px-3.5 py-2.5 rounded border bg-[#23272c] border-[#78b242]/60 text-[#e2e6ec] shadow-xl text-xs font-medium';
             d.textContent = msg;
             c.appendChild(d);
             setTimeout(() => d.remove(), 3200);
@@ -4068,7 +3474,7 @@
         window.showToast = showToast;
         window.closeImageViewerModal = closeImageViewerModal;
         window.navigateImageViewer = navigateImageViewer;
-        window.closeAiSidebar = closeAiSidebar;
+        window.closeSideMenu = closeSideMenu;
 
         document.addEventListener('click', e => {
             if (!expandedInfoPartId) return;
@@ -4145,7 +3551,7 @@
             notas: 'Notas',
             ruta: 'Ruta'
         };
-        const DWC_FERR_TITLE = 'DATAWAVES - FERRETERÍA CAD (.IAM / .IPT / .STL)';
+        const DWC_FERR_TITLE = 'DATAWAVES - FERRETERÍA CAD';
         const DWC_CAT_TITLE = 'DATAWAVES - CATÁLOGO DATAWAVES';
         const DWC_DASH = '<span class="text-[#5e6672]">—</span>';
 
@@ -4619,6 +4025,18 @@
             dwcRender();
         }
 
+        function dwcUpdateToggleAllBtn(groups) {
+            const btn = document.getElementById('dwc-toggle-all-btn');
+            if (!btn) return;
+            const list = groups || [];
+            const allCollapsed = list.length > 0 && list.every(g => dwcCollapsed.has(g.key));
+            btn.innerHTML = allCollapsed
+                ? '<i class="fa-solid fa-angles-down text-[10px]"></i><span>Expandir</span>'
+                : '<i class="fa-solid fa-angles-up text-[10px]"></i><span>Compactar</span>';
+            btn.disabled = list.length === 0;
+            btn.classList.toggle('opacity-50', list.length === 0);
+        }
+
         function dwcSelectRow(id) {
             if (dwcSelectedId === id) return;
             const prev = dwcSelectedId;
@@ -4811,11 +4229,13 @@
                     s.textContent = 'Ningún registro cumple simultáneamente con todos los filtros ingresados.';
                 }
                 empty.classList.remove('hidden');
+                dwcUpdateToggleAllBtn([]);
                 return;
             }
             empty.classList.add('hidden');
 
             const groups = dwcGroup(list);
+            dwcUpdateToggleAllBtn(groups);
             const colSpan = isAdmin ? 8 : 7;
             const frag = document.createDocumentFragment();
 
@@ -5290,16 +4710,9 @@
 
             // El menú lateral muestra siempre el OTRO módulo
             const lbl = document.getElementById('module-switch-label');
-            const sub = document.getElementById('module-switch-sub');
             const ico = document.getElementById('module-switch-icon');
             if (lbl) lbl.textContent = isCat ? 'Ferretería' : 'Catálogo Datawaves';
-            if (sub) sub.textContent = isCat ? 'Componentes CAD (.iam / .ipt / .stl)' : 'Descripción • Ubicación • Imagen • Ruta';
-            if (ico) {
-                ico.className = isCat
-                    ? 'w-8 h-8 rounded bg-[#1da1f2]/15 border border-[#1da1f2]/50 text-[#1da1f2] flex items-center justify-center shrink-0'
-                    : 'w-8 h-8 rounded bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 flex items-center justify-center shrink-0';
-                ico.innerHTML = isCat ? '<i class="fa-solid fa-screwdriver-wrench text-xs"></i>' : '<i class="fa-solid fa-book-open text-xs"></i>';
-            }
+            if (ico) ico.className = `fa-solid ${isCat ? 'fa-screwdriver-wrench' : 'fa-book-open'} text-[#78b242] w-4 text-center`;
 
             if (isCat) {
                 dwcApplyAuth();
@@ -5311,7 +4724,7 @@
 
         function dwcToggleModule() {
             dwcSetModule(activeModule === 'catalogo' ? 'ferreteria' : 'catalogo');
-            if (typeof closeAiSidebar === 'function') closeAiSidebar();
+            if (typeof closeSideMenu === 'function') closeSideMenu();
         }
 
         function dwcApplyAuth() {
