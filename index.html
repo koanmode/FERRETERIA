@@ -65,8 +65,8 @@
             border-bottom: 1px solid #3a3d43;
         }
         .dw-thead th { background-color: #3b3e45; }
-        .dw-thead th:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
-        .dw-thead th:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+        .dw-thead th:first-child { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+        .dw-thead th:last-child { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
         .group-header-row td { border-radius: 0; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #1e2024; }
@@ -84,13 +84,15 @@
         .row-has-obs:hover {
             background-color: rgba(239, 68, 68, 0.20) !important;
         }
-        .row-selected {
-            background-color: #78b242 !important;
-            box-shadow: none;
-        }
+        .row-selected,
         .row-selected:hover {
-            background-color: #6ea43c !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
         }
+        .row-selected > td { background-color: #78b242 !important; }
+        .row-selected:hover > td { background-color: #6ea43c !important; }
+        .row-selected > td:first-child { border-radius: 6px 0 0 6px; }
+        .row-selected > td:last-child { border-radius: 0 6px 6px 0; }
         .row-selected > td,
         .row-selected > td span:not(.dw-tag-chip span),
         .row-selected > td code {
@@ -101,14 +103,20 @@
             border-color: rgba(255, 255, 255, 0.85) !important;
             color: #ffffff !important;
         }
-        .group-header-row {
+        .group-header-row > td {
             background-color: #24272b;
-            border-top: 1px solid #383e47;
-            border-bottom: 1px solid #383e47;
+            border-radius: 6px;
         }
-        .group-header-row:hover {
-            background-color: #252b32;
+        .group-header-row:hover > td {
+            background-color: #292c31;
         }
+        /* Separadores entre filas (modelo de bordes separados para permitir esquinas redondeadas) */
+        .dw-table tbody tr > td { border-top: 1px solid #3a3d43; }
+        .dw-table tbody tr:first-child > td,
+        .dw-table tbody tr.group-header-row > td,
+        .dw-table tbody tr.group-header-row + tr > td,
+        .dw-table tbody tr.row-selected > td,
+        .dw-table tbody tr.row-selected + tr > td { border-top-color: transparent; }
         .draggable-ipt-pill {
             cursor: grab;
             user-select: none;
@@ -184,7 +192,7 @@
                 aria-label="Menú"
                 class="w-10 h-10 rounded-md hover:bg-[#2b2e33] text-[#78b242] text-xl transition flex items-center justify-center shrink-0"
             >
-                <i class="fa-solid fa-bars-staggered"></i>
+                <i class="fa-solid fa-bars"></i>
             </button>
             <h1 class="font-bold text-sm sm:text-lg tracking-wide uppercase text-[#c9ccd1] truncate">
                 DATAWAVES - FERRETERÍA CAD
@@ -330,7 +338,7 @@
             </div>
 
             <div class="overflow-x-auto px-6 py-5">
-                <table class="w-full text-left border-collapse">
+                <table class="dw-table w-full text-left border-separate border-spacing-0">
                     <thead>
                         <tr class="dw-thead text-xs font-bold text-[#e4e6ea]">
                             <th class="py-2.5 px-3">Código</th>
@@ -342,7 +350,7 @@
                             <th id="admin-actions-th" class="hidden py-2.5 px-3 text-right">Admin</th>
                         </tr>
                     </thead>
-                    <tbody id="parts-table-body" class="divide-y divide-[#3a3d43] text-xs"></tbody>
+                    <tbody id="parts-table-body" class="text-xs"></tbody>
                 </table>
             </div>
 
@@ -453,7 +461,7 @@
             </div>
 
             <div class="overflow-x-auto px-6 py-5">
-                <table class="w-full text-left border-collapse">
+                <table class="dw-table w-full text-left border-separate border-spacing-0">
                     <thead>
                         <tr class="dw-thead text-xs font-bold text-[#e4e6ea]">
                             <th class="py-2.5 px-3">Descripción</th>
@@ -466,7 +474,7 @@
                             <th id="dwc-admin-th" class="hidden py-2.5 px-3 text-right">Admin</th>
                         </tr>
                     </thead>
-                    <tbody id="dwc-tbody" class="divide-y divide-[#3a3d43] text-xs"></tbody>
+                    <tbody id="dwc-tbody" class="text-xs"></tbody>
                 </table>
             </div>
 
