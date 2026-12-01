@@ -182,6 +182,41 @@
             border-color: rgba(120, 178, 66, 0.7);
             background-color: #1d2a17;
         }
+
+        /* ===== Filas con inconsistencias: código y archivos en rojo ===== */
+        .row-has-obs:not(.row-selected) > td:first-child { color: #f87171 !important; }
+        .row-has-obs:not(.row-selected) .draggable-ipt-pill,
+        .row-has-obs:not(.row-selected) .dw-file-btn {
+            background-color: #b24a4a !important;
+            border-color: #b24a4a !important;
+            color: #ffffff !important;
+        }
+        .row-has-obs:not(.row-selected) .draggable-ipt-pill i { color: #ffffff !important; }
+
+        /* ===== Catálogo Datawaves: acento azul #278DBB ===== */
+        body.module-catalogo ::-webkit-scrollbar-thumb:hover { background: #278dbb; }
+        body.module-catalogo .inline-cell-input:focus { border-color: #278dbb; }
+        body.module-catalogo .cell-changed { border-color: #278dbb !important; background-color: #14263a !important; }
+        body.module-catalogo .row-drop-active { background-color: rgba(39, 141, 187, 0.22) !important; outline-color: #278dbb; }
+        body.module-catalogo .dw-table tbody tr:not(.group-header-row):hover > td { background-color: rgba(39, 141, 187, 0.14); }
+        body.module-catalogo .row-selected > td { background-color: #278dbb !important; }
+        body.module-catalogo .row-selected:hover > td { background-color: #237ea8 !important; }
+        body.module-catalogo .dw-tag-chip-changed { border-color: rgba(39, 141, 187, 0.7); background-color: #14263a; }
+        body.module-catalogo .bg-\[\#78b242\] { background-color: #278dbb !important; }
+        body.module-catalogo .bg-\[\#78b242\]\/15 { background-color: rgba(39, 141, 187, 0.15) !important; }
+        body.module-catalogo .bg-\[\#78b242\]\/20 { background-color: rgba(39, 141, 187, 0.2) !important; }
+        body.module-catalogo .bg-\[\#8cc456\] { background-color: #3fa0cc !important; }
+        body.module-catalogo .border-\[\#78b242\] { border-color: #278dbb !important; }
+        body.module-catalogo .border-\[\#78b242\]\/50 { border-color: rgba(39, 141, 187, 0.5) !important; }
+        body.module-catalogo .border-\[\#78b242\]\/60 { border-color: rgba(39, 141, 187, 0.6) !important; }
+        body.module-catalogo .focus\:border-\[\#78b242\]:focus { border-color: #278dbb !important; }
+        body.module-catalogo .hover\:bg-\[\#64983a\]:hover { background-color: #1f7299 !important; }
+        body.module-catalogo .hover\:bg-\[\#78b242\]:hover { background-color: #278dbb !important; }
+        body.module-catalogo .hover\:border-\[\#78b242\]:hover { border-color: #278dbb !important; }
+        body.module-catalogo .text-\[\#78b242\] { color: #278dbb !important; }
+        body.module-catalogo .text-\[\#8fc75a\] { color: #4aa6cf !important; }
+        body.module-catalogo .text-\[\#a6d277\] { color: #6cb9dc !important; }
+        body.module-catalogo .text-\[\#b4da8c\] { color: #8fcbe6 !important; }
     </style>
 </head>
 <body id="page-drop-root" class="min-h-screen flex flex-col">
@@ -296,12 +331,12 @@
                         type="button"
                         id="filter-obs-btn"
                         onclick="toggleOnlyObservationsFilter()"
-                        title="Mostrar únicamente los ítems que tienen inconsistencias"
-                        class="px-4 py-1.5 rounded-md bg-red-500/25 hover:bg-red-500/35 border border-red-400/50 text-xs font-semibold text-red-200 transition flex items-center gap-1.5"
+                        title="Con inconsistencias"
+                        aria-label="Mostrar únicamente los ítems con inconsistencias"
+                        class="w-9 h-8 rounded-md bg-[#3a2a2e] hover:bg-[#452f33] border border-red-400/30 text-red-300 text-sm transition flex items-center justify-center"
                     >
-                        <i class="fa-solid fa-triangle-exclamation text-[10px]" aria-hidden="true"></i>
-                        <span>Con inconsistencias</span>
-                        <span id="obs-total-count" class="font-mono text-[10px] opacity-80">(0)</span>
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <span id="obs-total-count" class="sr-only">(0)</span>
                     </button>
                     <button onclick="clearMultiSearch()" class="px-4 py-1.5 rounded-md bg-[#8cc456] hover:bg-[#78b242] text-xs font-semibold text-white transition">
                         Limpiar
@@ -397,12 +432,12 @@
                         type="button"
                         id="dwc-noimg-btn"
                         onclick="dwcToggleNoImg()"
-                        title="Mostrar únicamente los ítems que todavía no tienen imagen"
-                        class="px-4 py-1.5 rounded-md bg-[#78b242] hover:bg-[#64983a] text-xs font-semibold text-white transition flex items-center gap-1.5"
+                        title="Sin imagen"
+                        aria-label="Mostrar únicamente los ítems sin imagen"
+                        class="w-9 h-8 rounded-md bg-[#22323c] hover:bg-[#283b47] border border-[#278dbb]/40 text-[#6cb9dc] text-sm transition flex items-center justify-center"
                     >
-                        <span class="w-2 h-2 rounded-full bg-white/90"></span>
-                        <span>Sin imagen</span>
-                        <span id="dwc-noimg-count" class="font-mono text-[10px] text-white/80">(0)</span>
+                        <i class="fa-regular fa-image" aria-hidden="true"></i>
+                        <span id="dwc-noimg-count" class="sr-only">(0)</span>
                     </button>
                     <button type="button" onclick="dwcClearSearch()" class="px-4 py-1.5 rounded-md bg-[#8cc456] hover:bg-[#78b242] text-xs font-semibold text-white transition">
                         Limpiar
@@ -1322,10 +1357,13 @@
                 countEl.textContent = `(${totalWithObs})`;
             }
             if (btn) {
+                btn.title = `Con inconsistencias (${totalWithObs})${onlyWithObservations ? ' • filtro activo' : ''}`;
+            }
+            if (btn) {
                 if (onlyWithObservations) {
-                    btn.className = 'px-4 py-1.5 rounded-md bg-[#78b242] hover:bg-[#64983a] border border-[#78b242] text-xs font-semibold text-white transition flex items-center gap-1.5';
+                    btn.className = 'w-9 h-8 rounded-md bg-[#563338] hover:bg-[#633a3f] border border-red-400/70 text-red-200 text-sm transition flex items-center justify-center';
                 } else {
-                    btn.className = 'px-4 py-1.5 rounded-md bg-red-500/25 hover:bg-red-500/35 border border-red-400/50 text-xs font-semibold text-red-200 transition flex items-center gap-1.5';
+                    btn.className = 'w-9 h-8 rounded-md bg-[#3a2a2e] hover:bg-[#452f33] border border-red-400/30 text-red-300 text-sm transition flex items-center justify-center';
                 }
             }
         }
@@ -3087,11 +3125,11 @@
                 pillClasses = 'bg-white/15 hover:bg-white/25 border-white text-white';
                 iconClasses = 'text-white';
             } else if (isStl) {
-                pillClasses = 'bg-white/15 hover:bg-white/25 border-white/75 hover:border-white text-white';
+                pillClasses = 'bg-[#4a4e56] hover:bg-[#575c65] border-[#4a4e56] text-white';
                 iconClasses = 'text-white';
             } else {
-                pillClasses = 'bg-[#78b242]/15 hover:bg-[#78b242]/30 border-[#78b242]/60 hover:border-[#78b242] text-[#8fc75a]';
-                iconClasses = 'text-[#78b242]';
+                pillClasses = 'bg-[#78b242] hover:bg-[#64983a] border-[#78b242] text-white';
+                iconClasses = 'text-white';
             }
 
             const namesTooltip = info.files.map(f => f.name).join('\n');
@@ -3146,7 +3184,7 @@
                     type="button"
                     onclick="event.stopPropagation(); window.openStlViewerModal('${part.id}')"
                     title="Abrir visor 3D del modelo .stl"
-                    class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-[#78b242]/20 hover:bg-[#78b242]/35 border border-[#78b242]/75 hover:border-[#78b242] text-[#a6d277] hover:text-white font-mono text-[11px] font-semibold transition cursor-pointer"
+                    class="dw-file-btn inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-[#78b242] hover:bg-[#64983a] border border-[#78b242] text-white font-mono text-[11px] font-semibold transition cursor-pointer"
                 >
                     <i class="fa-solid fa-eye text-[10px]"></i>
                     <span>Ver</span>
@@ -4031,8 +4069,9 @@
             if (cnt) cnt.textContent = `(${total})`;
             if (btn) {
                 btn.className = dwcOnlyNoImg
-                    ? 'px-4 py-1.5 rounded-md bg-amber-600 hover:bg-amber-500 text-xs font-semibold text-white transition flex items-center gap-1.5'
-                    : 'px-4 py-1.5 rounded-md bg-[#78b242] hover:bg-[#64983a] text-xs font-semibold text-white transition flex items-center gap-1.5';
+                    ? 'w-9 h-8 rounded-md bg-[#278dbb] hover:bg-[#1f7299] border border-[#278dbb] text-white text-sm transition flex items-center justify-center'
+                    : 'w-9 h-8 rounded-md bg-[#22323c] hover:bg-[#283b47] border border-[#278dbb]/40 text-[#6cb9dc] text-sm transition flex items-center justify-center';
+                btn.title = `Sin imagen (${total})${dwcOnlyNoImg ? ' • filtro activo' : ''}`;
             }
         }
 
@@ -4127,7 +4166,7 @@
                         type="button"
                         onclick="event.stopPropagation(); dwcCopyRuta('${it.id}')"
                         title="Copiar ruta"
-                        class="w-6 h-6 shrink-0 rounded-md bg-[#33363c] hover:bg-[#32373e] border border-[#44474e] hover:border-[#78b242] text-[#78b242] flex items-center justify-center transition"
+                        class="w-6 h-6 shrink-0 rounded-md bg-[#78b242] hover:bg-[#64983a] border border-[#78b242] text-white flex items-center justify-center transition"
                     >
                         <i class="fa-regular fa-copy text-[10px]"></i>
                     </button>
@@ -4734,6 +4773,7 @@
         function dwcSetModule(mod, opts = {}) {
             activeModule = mod === 'catalogo' ? 'catalogo' : 'ferreteria';
             const isCat = activeModule === 'catalogo';
+            document.body.classList.toggle('module-catalogo', isCat);
 
             const ferrMain = document.querySelector('main:not(#catalogo-module)');
             const catMain = document.getElementById('catalogo-module');
