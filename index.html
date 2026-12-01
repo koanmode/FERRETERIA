@@ -38,8 +38,8 @@
                             border: '#3a4048',
                             accent: '#78b242',
                             accentHover: '#64983a',
-                            text: '#e2e6ec',
-                            muted: '#9aa2ad'
+                            text: '#c2c2d0',
+                            muted: '#8f8fa1'
                         }
                     }
                 }
@@ -49,7 +49,7 @@
     <style>
         body {
             background-color: #1e2024;
-            color: #e2e6ec;
+            color: #c2c2d0;
             font-family: 'Roboto', Arial, sans-serif;
             font-size: 13px;
             overflow-x: hidden;
@@ -77,13 +77,28 @@
             outline: 2px solid #78b242;
             outline-offset: -2px;
         }
-        .row-has-obs {
-            background-color: rgba(239, 68, 68, 0.12) !important;
-            box-shadow: inset 3px 0 0 rgba(248, 113, 113, 0.75);
+        /* Paso del cursor: acento del módulo, atenuado y redondeado */
+        .dw-table tbody tr:not(.group-header-row) > td { transition: background-color 0.12s ease; }
+        .dw-table tbody tr:not(.group-header-row):hover > td { background-color: rgba(120, 178, 66, 0.13); }
+        .dw-table tbody tr:not(.group-header-row):hover > td:first-child,
+        .row-has-obs > td:first-child { border-radius: 6px 0 0 6px; }
+        .dw-table tbody tr:not(.group-header-row):hover > td:last-child,
+        .row-has-obs > td:last-child { border-radius: 0 6px 6px 0; }
+        /* Ítems con inconsistencias: rojo suave redondeado */
+        .row-has-obs > td { background-color: rgba(239, 68, 68, 0.12) !important; }
+        .row-has-obs:hover > td { background-color: rgba(239, 68, 68, 0.20) !important; }
+        .dw-obs-icon {
+            display: none;
+            position: absolute;
+            left: -19px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #f87171;
+            font-size: 11px;
+            pointer-events: none;
         }
-        .row-has-obs:hover {
-            background-color: rgba(239, 68, 68, 0.20) !important;
-        }
+        .row-has-obs .dw-obs-icon { display: block; }
+        .row-selected .dw-obs-icon { color: #78b242; }
         .row-selected,
         .row-selected:hover {
             background-color: transparent !important;
@@ -116,7 +131,11 @@
         .dw-table tbody tr.group-header-row > td,
         .dw-table tbody tr.group-header-row + tr > td,
         .dw-table tbody tr.row-selected > td,
-        .dw-table tbody tr.row-selected + tr > td { border-top-color: transparent; }
+        .dw-table tbody tr.row-selected + tr > td,
+        .dw-table tbody tr.row-has-obs > td,
+        .dw-table tbody tr.row-has-obs + tr > td,
+        .dw-table tbody tr:not(.group-header-row):hover > td,
+        .dw-table tbody tr:not(.group-header-row):hover + tr > td { border-top-color: transparent; }
         .draggable-ipt-pill {
             cursor: grab;
             user-select: none;
@@ -131,7 +150,7 @@
             border: 1px solid #44474e;
             border-radius: 7px;
             padding: 0.4rem 0.6rem;
-            color: #e2e6ec;
+            color: #c2c2d0;
             font-size: 0.75rem;
         }
         .inline-cell-input:focus {
@@ -150,7 +169,7 @@
             border-radius: 6px;
             background-color: #1e242b;
             border: 1px solid #3c4552;
-            color: #d6dde6;
+            color: #c2c2d0;
             font-size: 11px;
             line-height: 1.25;
             max-width: 180px;
@@ -169,7 +188,7 @@
     <div id="page-drop-banner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-40 pointer-events-none">
         <div class="bg-[#23272c] border border-[#78b242] rounded-md px-3.5 py-1.5 shadow-xl flex items-center gap-2">
             <i class="fa-solid fa-file-arrow-down text-[#78b242] text-xs"></i>
-            <span id="page-drop-target-label" class="text-xs font-mono text-[#e2e6ec]">Suelta sobre la fila deseada o en el listado</span>
+            <span id="page-drop-target-label" class="text-xs font-mono text-[#c2c2d0]">Suelta sobre la fila deseada o en el listado</span>
         </div>
     </div>
 
@@ -194,10 +213,10 @@
             >
                 <i class="fa-solid fa-bars"></i>
             </button>
-            <h1 class="font-bold text-sm sm:text-lg tracking-wide uppercase text-[#c9ccd1] truncate">
+            <h1 class="font-bold text-sm sm:text-lg tracking-wide uppercase text-[#d0d0dc] truncate">
                 DATAWAVES - FERRETERÍA CAD
             </h1>
-            <span id="db-mode-pill" class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#23272c] text-[#b5bcc6] border border-[#343a42]">
+            <span id="db-mode-pill" class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#23272c] text-[#a9a9b9] border border-[#343a42]">
                 <span id="db-mode-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                 <span id="db-mode-text">Conectando...</span>
             </span>
@@ -210,14 +229,14 @@
                     <span>Guardar</span>
                 </button>
                 <div class="relative group">
-                    <button title="Respaldo JSON" class="px-2.5 py-1 rounded-md bg-[#252a30] hover:bg-[#2f353d] border border-[#383e47] text-[#d5dbe2] text-xs transition">
+                    <button title="Respaldo JSON" class="px-2.5 py-1 rounded-md bg-[#252a30] hover:bg-[#2f353d] border border-[#383e47] text-[#c2c2d0] text-xs transition">
                         <i class="fa-solid fa-database text-[#78b242]"></i>
                     </button>
                     <div class="absolute right-0 mt-1.5 w-48 bg-[#23272c] border border-[#3a4048] rounded-md shadow-xl py-1 hidden group-hover:block z-50">
-                        <button onclick="exportDatabaseJSON()" class="w-full px-3 py-1.5 text-left text-xs text-[#e2e6ec] hover:bg-[#2e343b] flex items-center gap-2">
+                        <button onclick="exportDatabaseJSON()" class="w-full px-3 py-1.5 text-left text-xs text-[#c2c2d0] hover:bg-[#2e343b] flex items-center gap-2">
                             <i class="fa-solid fa-file-export text-[#78b242]"></i> Exportar (.json)
                         </button>
-                        <label class="w-full px-3 py-1.5 text-left text-xs text-[#e2e6ec] hover:bg-[#2e343b] flex items-center gap-2 cursor-pointer">
+                        <label class="w-full px-3 py-1.5 text-left text-xs text-[#c2c2d0] hover:bg-[#2e343b] flex items-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-file-import text-amber-400"></i> Importar (.json)
                             <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importDatabaseJSON(event)">
                         </label>
@@ -225,12 +244,12 @@
                 </div>
             </div>
 
-            <button id="auth-toggle-btn" onclick="handleAuthClick()" class="px-2.5 py-1 rounded-md bg-[#252a30] hover:bg-[#2f353d] border border-[#383e47] text-[#d5dbe2] text-xs font-medium transition flex items-center gap-1.5">
+            <button id="auth-toggle-btn" onclick="handleAuthClick()" class="px-2.5 py-1 rounded-md bg-[#252a30] hover:bg-[#2f353d] border border-[#383e47] text-[#c2c2d0] text-xs font-medium transition flex items-center gap-1.5">
                 <i id="auth-icon" class="fa-solid fa-lock text-amber-400 text-[11px]"></i>
                 <span id="auth-btn-text">Admin</span>
             </button>
 
-            <span id="role-badge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#22262b] border border-[#333941] text-[11px] text-[#aeb6c2]">
+            <span id="role-badge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#22262b] border border-[#333941] text-[11px] text-[#a9a9b9]">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 <span>Lectura</span>
             </span>
@@ -247,7 +266,7 @@
     >
         <div class="h-16 bg-[#1a1c20] border-b border-[#2c323b] px-4 flex items-center justify-between shrink-0">
             <span class="text-xs font-bold uppercase tracking-wider text-white">Menú</span>
-            <button type="button" onclick="closeSideMenu()" title="Cerrar menú" class="w-7 h-7 rounded-md bg-[#23272c] hover:bg-[#2f353d] border border-[#383e47] text-xs text-[#d5dbe2] hover:text-white flex items-center justify-center transition">
+            <button type="button" onclick="closeSideMenu()" title="Cerrar menú" class="w-7 h-7 rounded-md bg-[#23272c] hover:bg-[#2f353d] border border-[#383e47] text-xs text-[#c2c2d0] hover:text-white flex items-center justify-center transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
@@ -267,22 +286,22 @@
     <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-4">
         <section class="dw-card p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#cfd5de]">
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#b8b8c7]">
                     <i class="fa-solid fa-filter text-[#78b242]"></i>
                     <span>Filtro Múltiple Acumulativo</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs text-[#9aa2ad]">Registros: <strong id="items-count" class="font-mono text-[#78b242]">0</strong></span>
+                    <span class="text-xs text-[#8f8fa1]">Registros: <strong id="items-count" class="font-mono text-[#78b242]">0</strong></span>
                     <button
                         type="button"
                         id="filter-obs-btn"
                         onclick="toggleOnlyObservationsFilter()"
                         title="Mostrar únicamente los ítems que tienen inconsistencias"
-                        class="px-4 py-1.5 rounded-md bg-[#78b242] hover:bg-[#64983a] text-xs font-semibold text-white transition flex items-center gap-1.5"
+                        class="px-4 py-1.5 rounded-md bg-red-500/25 hover:bg-red-500/35 border border-red-400/50 text-xs font-semibold text-red-200 transition flex items-center gap-1.5"
                     >
-                        <span class="w-2 h-2 rounded-full bg-white/90"></span>
+                        <i class="fa-solid fa-triangle-exclamation text-[10px]" aria-hidden="true"></i>
                         <span>Con inconsistencias</span>
-                        <span id="obs-total-count" class="font-mono text-[10px] text-white/80">(0)</span>
+                        <span id="obs-total-count" class="font-mono text-[10px] opacity-80">(0)</span>
                     </button>
                     <button onclick="clearMultiSearch()" class="px-4 py-1.5 rounded-md bg-[#8cc456] hover:bg-[#78b242] text-xs font-semibold text-white transition">
                         Limpiar
@@ -291,26 +310,26 @@
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-                <input type="text" id="multi-search-1" placeholder="Filtro 1..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
-                <input type="text" id="multi-search-2" placeholder="Filtro 2..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
-                <input type="text" id="multi-search-3" placeholder="Filtro 3..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
-                <input type="text" id="multi-search-4" placeholder="Filtro 4..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
-                <input type="text" id="multi-search-5" placeholder="Filtro 5..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="multi-search-1" placeholder="Filtro 1..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#c2c2d0] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="multi-search-2" placeholder="Filtro 2..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#c2c2d0] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="multi-search-3" placeholder="Filtro 3..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#c2c2d0] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="multi-search-4" placeholder="Filtro 4..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#c2c2d0] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="multi-search-5" placeholder="Filtro 5..." class="multi-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#c2c2d0] focus:outline-none focus:border-[#78b242]">
             </div>
         </section>
 
         <section id="admin-quick-create-panel" class="hidden dw-card">
             <div class="dw-card-header px-6 py-4 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#e2e6ec]">
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#c2c2d0]">
                     <i class="fa-solid fa-table-list text-[#78b242]"></i>
                     <span>CARGA RÁPIDA / EXCEL (SIN DUPLICADOS POR CÓDIGO)</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
-                    <label title="Importar Excel (.xlsx, .xls, .csv)" class="cursor-pointer px-2.5 py-1 rounded-md bg-[#32373e] hover:bg-[#3d4046] border border-[#464d57] text-[#e2e6ec] text-xs font-medium transition flex items-center gap-1.5">
+                    <label title="Importar Excel (.xlsx, .xls, .csv)" class="cursor-pointer px-2.5 py-1 rounded-md bg-[#32373e] hover:bg-[#3d4046] border border-[#464d57] text-[#c2c2d0] text-xs font-medium transition flex items-center gap-1.5">
                         <i class="fa-solid fa-file-excel text-emerald-400"></i> Importar Excel
                         <input type="file" id="import-excel-input" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleExcelImport(event)">
                     </label>
-                    <button type="button" onclick="addDraftRow()" class="px-2.5 py-1 rounded-md bg-[#32373e] hover:bg-[#3d4046] border border-[#464d57] text-[#e2e6ec] text-xs font-medium transition flex items-center gap-1.5">
+                    <button type="button" onclick="addDraftRow()" class="px-2.5 py-1 rounded-md bg-[#32373e] hover:bg-[#3d4046] border border-[#464d57] text-[#c2c2d0] text-xs font-medium transition flex items-center gap-1.5">
                         <i class="fa-solid fa-plus text-[#78b242]"></i> Agregar fila
                     </button>
                     <button type="button" onclick="saveAllProgress()" class="px-3 py-1 rounded-md bg-[#78b242] hover:bg-[#64983a] text-white text-xs font-semibold transition flex items-center gap-1.5">
@@ -324,7 +343,7 @@
         <section class="dw-card overflow-hidden">
             <div class="dw-card-header px-6 py-4 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                    <span class="text-base font-bold uppercase tracking-wide text-[#d7dade]">ITEMS</span>
+                    <span class="text-base font-bold uppercase tracking-wide text-[#d0d0dc]">ITEMS</span>
                     <span id="pending-changes-badge" class="hidden px-2 py-0.5 rounded-md bg-[#78b242]/20 border border-[#78b242]/50 text-[#a6d277] font-mono text-[10px]">
                         0 cambio(s) pendiente(s)
                     </span>
@@ -340,7 +359,7 @@
             <div class="overflow-x-auto px-6 py-5">
                 <table class="dw-table w-full text-left border-separate border-spacing-0">
                     <thead>
-                        <tr class="dw-thead text-xs font-bold text-[#e4e6ea]">
+                        <tr class="dw-thead text-xs font-bold text-[#c2c2d0]">
                             <th class="py-2.5 px-3">Código</th>
                             <th class="py-2.5 px-3">Descripción</th>
                             <th class="py-2.5 px-3">Categoría</th>
@@ -355,8 +374,8 @@
             </div>
 
             <div id="empty-state" class="hidden py-12 px-4 text-center">
-                <p class="text-sm font-medium text-[#cfd5de]">No se encontraron ítems coincidentes</p>
-                <p class="text-xs text-[#9aa2ad] mt-1">Ningún registro cumple simultáneamente con todos los filtros ingresados.</p>
+                <p class="text-sm font-medium text-[#b8b8c7]">No se encontraron ítems coincidentes</p>
+                <p class="text-xs text-[#8f8fa1] mt-1">Ningún registro cumple simultáneamente con todos los filtros ingresados.</p>
             </div>
         </section>
     </main>
@@ -368,12 +387,12 @@
     <main id="catalogo-module" class="hidden flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-4">
         <section class="dw-card p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#cfd5de]">
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#b8b8c7]">
                     <i class="fa-solid fa-filter text-[#78b242]"></i>
                     <span>Filtro Múltiple Acumulativo • Catálogo</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs text-[#9aa2ad]">Registros: <strong id="dwc-count" class="font-mono text-[#78b242]">0</strong></span>
+                    <span class="text-xs text-[#8f8fa1]">Registros: <strong id="dwc-count" class="font-mono text-[#78b242]">0</strong></span>
                     <button
                         type="button"
                         id="dwc-noimg-btn"
@@ -392,26 +411,26 @@
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-                <input type="text" id="dwc-search-1" placeholder="Filtro 1..." class="dwc-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
-                <input type="text" id="dwc-search-2" placeholder="Filtro 2..." class="dwc-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
-                <input type="text" id="dwc-search-3" placeholder="Filtro 3..." class="dwc-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
-                <input type="text" id="dwc-search-4" placeholder="Filtro 4..." class="dwc-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
-                <input type="text" id="dwc-search-5" placeholder="Filtro 5..." class="dwc-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#e2e6ec] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="dwc-search-1" placeholder="Filtro 1..." class="dwc-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#c2c2d0] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="dwc-search-2" placeholder="Filtro 2..." class="dwc-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#c2c2d0] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="dwc-search-3" placeholder="Filtro 3..." class="dwc-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#c2c2d0] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="dwc-search-4" placeholder="Filtro 4..." class="dwc-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#c2c2d0] focus:outline-none focus:border-[#78b242]">
+                <input type="text" id="dwc-search-5" placeholder="Filtro 5..." class="dwc-search-input w-full px-2.5 py-1.5 bg-[#33363c] border border-[#3d4046] rounded-md text-xs text-[#c2c2d0] focus:outline-none focus:border-[#78b242]">
             </div>
         </section>
 
         <section id="dwc-admin-panel" class="hidden dw-card">
             <div class="dw-card-header px-6 py-4 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#e2e6ec]">
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#c2c2d0]">
                     <i class="fa-solid fa-table-list text-[#78b242]"></i>
                     <span>CARGA RÁPIDA / EXCEL • CATÁLOGO (SIN DUPLICADOS POR CÓDIGO)</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
-                    <label title="Importar Excel (.xlsx, .xls, .csv) — columnas: Descripción, Categoría, Ubicación, Imagen, Código, Notas, Ruta" class="cursor-pointer px-2.5 py-1 rounded-md bg-[#32373e] hover:bg-[#3d4046] border border-[#464d57] text-[#e2e6ec] text-xs font-medium transition flex items-center gap-1.5">
+                    <label title="Importar Excel (.xlsx, .xls, .csv) — columnas: Descripción, Categoría, Ubicación, Imagen, Código, Notas, Ruta" class="cursor-pointer px-2.5 py-1 rounded-md bg-[#32373e] hover:bg-[#3d4046] border border-[#464d57] text-[#c2c2d0] text-xs font-medium transition flex items-center gap-1.5">
                         <i class="fa-solid fa-file-excel text-emerald-400"></i> Importar Excel
                         <input type="file" id="dwc-excel-input" accept=".xlsx,.xls,.csv" class="hidden" onchange="dwcHandleExcel(event)">
                     </label>
-                    <button type="button" onclick="dwcAddDraft()" class="px-2.5 py-1 rounded-md bg-[#32373e] hover:bg-[#3d4046] border border-[#464d57] text-[#e2e6ec] text-xs font-medium transition flex items-center gap-1.5">
+                    <button type="button" onclick="dwcAddDraft()" class="px-2.5 py-1 rounded-md bg-[#32373e] hover:bg-[#3d4046] border border-[#464d57] text-[#c2c2d0] text-xs font-medium transition flex items-center gap-1.5">
                         <i class="fa-solid fa-plus text-[#78b242]"></i> Agregar fila
                     </button>
                     <button type="button" onclick="dwcSaveAll()" class="px-3 py-1 rounded-md bg-[#78b242] hover:bg-[#64983a] text-white text-xs font-semibold transition flex items-center gap-1.5">
@@ -419,7 +438,7 @@
                     </button>
                 </div>
             </div>
-            <div class="hidden lg:grid grid-cols-12 gap-2 px-5 pt-3 text-[10px] font-semibold uppercase tracking-wider text-[#8b94a0]">
+            <div class="hidden lg:grid grid-cols-12 gap-2 px-5 pt-3 text-[10px] font-semibold uppercase tracking-wider text-[#7f7f91]">
                 <div class="col-span-2">Descripción</div>
                 <div class="col-span-1">Categoría</div>
                 <div class="col-span-1">Ubicación</div>
@@ -435,8 +454,8 @@
         <section class="dw-card overflow-hidden">
             <div class="dw-card-header px-6 py-4 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-base font-bold uppercase tracking-wide text-[#d7dade]">CATÁLOGO DATAWAVES</span>
-                    <span class="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#23272c] text-[#b5bcc6] border border-[#343a42]">
+                    <span class="text-base font-bold uppercase tracking-wide text-[#d0d0dc]">CATÁLOGO DATAWAVES</span>
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#23272c] text-[#a9a9b9] border border-[#343a42]">
                         <span id="dwc-mode-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                         <span id="dwc-mode-text">Conectando...</span>
                     </span>
@@ -449,7 +468,7 @@
                         <i class="fa-solid fa-angles-up text-[10px]"></i>
                         <span>Compactar</span>
                     </button>
-                    <p class="hidden sm:block text-[11px] text-[#9aa2ad]">
+                    <p class="hidden sm:block text-[11px] text-[#8f8fa1]">
                         Clic en fila para resaltar • Clic en foto para ampliar • Admin: <code class="text-[#78b242]">+</code> o arrastrá imágenes sobre la fila
                     </p>
                 </div>
@@ -463,7 +482,7 @@
             <div class="overflow-x-auto px-6 py-5">
                 <table class="dw-table w-full text-left border-separate border-spacing-0">
                     <thead>
-                        <tr class="dw-thead text-xs font-bold text-[#e4e6ea]">
+                        <tr class="dw-thead text-xs font-bold text-[#c2c2d0]">
                             <th class="py-2.5 px-3">Descripción</th>
                             <th class="py-2.5 px-3">Categoría</th>
                             <th class="py-2.5 px-3">Ubicación</th>
@@ -479,13 +498,13 @@
             </div>
 
             <div id="dwc-empty" class="hidden py-12 px-4 text-center">
-                <p id="dwc-empty-title" class="text-sm font-medium text-[#cfd5de]">No se encontraron ítems coincidentes</p>
-                <p id="dwc-empty-sub" class="text-xs text-[#9aa2ad] mt-1">Ningún registro cumple simultáneamente con todos los filtros ingresados.</p>
+                <p id="dwc-empty-title" class="text-sm font-medium text-[#b8b8c7]">No se encontraron ítems coincidentes</p>
+                <p id="dwc-empty-sub" class="text-xs text-[#8f8fa1] mt-1">Ningún registro cumple simultáneamente con todos los filtros ingresados.</p>
             </div>
         </section>
     </main>
 
-    <footer class="bg-[#1a1c20] border-t border-[#2a2f36] py-2.5 px-4 mt-auto text-[11px] text-[#9aa2ad]">
+    <footer class="bg-[#1a1c20] border-t border-[#2a2f36] py-2.5 px-4 mt-auto text-[11px] text-[#8f8fa1]">
         <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <div class="flex items-center gap-2">
                 <span id="footer-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
@@ -503,21 +522,21 @@
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-cube text-white text-xs"></i>
                         <h3 id="stl-viewer-title" class="text-xs sm:text-sm font-semibold text-white truncate">Visor 3D (.STL)</h3>
-                        <span id="stl-viewer-filename" class="hidden sm:inline-block font-mono text-[11px] text-[#9aa2ad] truncate"></span>
+                        <span id="stl-viewer-filename" class="hidden sm:inline-block font-mono text-[11px] text-[#8f8fa1] truncate"></span>
                     </div>
-                    <p id="stl-viewer-meta" class="font-mono text-[10px] text-[#9aa2ad] mt-0.5">Cargando geometría...</p>
+                    <p id="stl-viewer-meta" class="font-mono text-[10px] text-[#8f8fa1] mt-0.5">Cargando geometría...</p>
                 </div>
 
                 <div class="flex items-center gap-1.5">
-                    <button type="button" id="stl-wireframe-btn" onclick="toggleStlWireframe()" class="px-2.5 py-1 rounded-md bg-[#2b3038] hover:bg-[#363c46] border border-[#404752] text-xs text-[#e2e6ec] transition flex items-center gap-1.5">
+                    <button type="button" id="stl-wireframe-btn" onclick="toggleStlWireframe()" class="px-2.5 py-1 rounded-md bg-[#2b3038] hover:bg-[#363c46] border border-[#404752] text-xs text-[#c2c2d0] transition flex items-center gap-1.5">
                         <i class="fa-solid fa-border-all text-[#78b242]"></i>
                         <span>Alámbrico</span>
                     </button>
-                    <button type="button" onclick="resetStlCameraView()" class="px-2.5 py-1 rounded-md bg-[#2b3038] hover:bg-[#363c46] border border-[#404752] text-xs text-[#e2e6ec] transition flex items-center gap-1.5">
+                    <button type="button" onclick="resetStlCameraView()" class="px-2.5 py-1 rounded-md bg-[#2b3038] hover:bg-[#363c46] border border-[#404752] text-xs text-[#c2c2d0] transition flex items-center gap-1.5">
                         <i class="fa-solid fa-rotate-left text-amber-400"></i>
                         <span>Centrar</span>
                     </button>
-                    <button type="button" onclick="closeStlViewerModal()" class="px-2.5 py-1 rounded-md bg-[#2b3038] hover:bg-red-950/70 border border-[#404752] hover:border-red-500/60 text-xs text-[#d5dbe2] hover:text-red-300 transition flex items-center gap-1">
+                    <button type="button" onclick="closeStlViewerModal()" class="px-2.5 py-1 rounded-md bg-[#2b3038] hover:bg-red-950/70 border border-[#404752] hover:border-red-500/60 text-xs text-[#c2c2d0] hover:text-red-300 transition flex items-center gap-1">
                         <i class="fa-solid fa-xmark"></i>
                         <span>Cerrar</span>
                     </button>
@@ -527,7 +546,7 @@
             <div class="relative bg-[#14171b] flex-1 min-h-[380px] sm:min-h-[480px] select-none">
                 <div id="stl-canvas-host" class="w-full h-full min-h-[380px] sm:min-h-[480px]"></div>
 
-                <div id="stl-viewer-loading" class="hidden absolute inset-0 bg-[#14171b]/85 flex flex-col items-center justify-center gap-2 text-xs text-[#cfd5de]">
+                <div id="stl-viewer-loading" class="hidden absolute inset-0 bg-[#14171b]/85 flex flex-col items-center justify-center gap-2 text-xs text-[#b8b8c7]">
                     <i class="fa-solid fa-circle-notch fa-spin text-[#78b242] text-lg"></i>
                     <span>Cargando modelo 3D...</span>
                 </div>
@@ -537,9 +556,9 @@
                     <p id="stl-viewer-error-msg" class="text-xs text-red-300 max-w-md"></p>
                 </div>
 
-                <div class="pointer-events-none absolute bottom-2.5 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#9aa2ad]">
+                <div class="pointer-events-none absolute bottom-2.5 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#8f8fa1]">
                     <span class="bg-[#1b1f24]/85 border border-[#2f353e] px-2 py-0.5 rounded-md">Clic izq: Rotar • Rueda: Zoom • Clic der: Mover</span>
-                    <span id="stl-viewer-dims" class="bg-[#1b1f24]/85 border border-[#2f353e] px-2 py-0.5 rounded-md text-[#cfd5de]"></span>
+                    <span id="stl-viewer-dims" class="bg-[#1b1f24]/85 border border-[#2f353e] px-2 py-0.5 rounded-md text-[#b8b8c7]"></span>
                 </div>
             </div>
         </div>
@@ -552,9 +571,9 @@
                 <div class="min-w-0 flex items-center gap-2">
                     <i class="fa-solid fa-image text-emerald-400 text-xs"></i>
                     <h3 id="image-viewer-title" class="text-xs sm:text-sm font-semibold text-white truncate">Imagen</h3>
-                    <span id="image-viewer-counter" class="font-mono text-[11px] text-[#9aa2ad] shrink-0"></span>
+                    <span id="image-viewer-counter" class="font-mono text-[11px] text-[#8f8fa1] shrink-0"></span>
                 </div>
-                <button type="button" onclick="closeImageViewerModal()" class="px-2.5 py-1 rounded-md bg-[#2b3038] hover:bg-red-950/70 border border-[#404752] hover:border-red-500/60 text-xs text-[#d5dbe2] hover:text-red-300 transition flex items-center gap-1">
+                <button type="button" onclick="closeImageViewerModal()" class="px-2.5 py-1 rounded-md bg-[#2b3038] hover:bg-red-950/70 border border-[#404752] hover:border-red-500/60 text-xs text-[#c2c2d0] hover:text-red-300 transition flex items-center gap-1">
                     <i class="fa-solid fa-xmark"></i>
                     <span>Cerrar</span>
                 </button>
@@ -579,7 +598,7 @@
                 <i class="fa-solid fa-folder-open"></i>
             </div>
             <h4 class="text-sm font-bold text-white">Ya existen archivos cargados</h4>
-            <p id="file-conflict-message" class="text-xs text-[#aeb6c2] mt-1.5"></p>
+            <p id="file-conflict-message" class="text-xs text-[#a9a9b9] mt-1.5"></p>
             <div class="flex flex-wrap gap-2 mt-5">
                 <button type="button" id="conflict-add-btn" class="flex-1 py-2 px-3 rounded-md bg-[#78b242] hover:bg-[#64983a] text-xs font-semibold text-white transition">
                     Agregar
@@ -587,7 +606,7 @@
                 <button type="button" id="conflict-replace-btn" class="flex-1 py-2 px-3 rounded-md bg-amber-600 hover:bg-amber-500 text-xs font-semibold text-white transition">
                     Reemplazar
                 </button>
-                <button type="button" id="conflict-cancel-btn" class="flex-1 py-2 px-3 rounded-md bg-[#32373e] hover:bg-[#3d4046] text-xs font-medium text-[#d5dbe2] transition">
+                <button type="button" id="conflict-cancel-btn" class="flex-1 py-2 px-3 rounded-md bg-[#32373e] hover:bg-[#3d4046] text-xs font-medium text-[#c2c2d0] transition">
                     Cancelar
                 </button>
             </div>
@@ -602,7 +621,7 @@
                 <input type="password" id="admin-password-input" placeholder="Contraseña" required class="w-full px-3 py-2 bg-[#33363c] border border-[#44474e] rounded-md text-xs text-white text-center focus:outline-none focus:border-[#78b242]">
                 <p id="auth-error-msg" class="hidden text-xs text-red-400">Contraseña incorrecta.</p>
                 <div class="flex gap-2 pt-1">
-                    <button type="button" onclick="closeAuthModal()" class="flex-1 py-2 rounded-md bg-[#32373e] text-xs font-medium text-[#d5dbe2]">Cancelar</button>
+                    <button type="button" onclick="closeAuthModal()" class="flex-1 py-2 rounded-md bg-[#32373e] text-xs font-medium text-[#c2c2d0]">Cancelar</button>
                     <button type="submit" class="flex-1 py-2 rounded-md bg-[#78b242] hover:bg-[#64983a] text-white font-semibold text-xs">Desbloquear</button>
                 </div>
             </form>
@@ -613,9 +632,9 @@
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4">
         <div class="bg-[#2b2e33] border border-[#3a4048] rounded-md shadow-2xl w-full max-w-sm p-5 text-center">
             <h4 id="confirm-title" class="text-sm font-bold text-white">¿Confirmar?</h4>
-            <p id="confirm-message" class="text-xs text-[#aeb6c2] mt-1.5"></p>
+            <p id="confirm-message" class="text-xs text-[#a9a9b9] mt-1.5"></p>
             <div class="flex gap-2 mt-4">
-                <button onclick="closeConfirmModal()" class="flex-1 py-1.5 rounded-md bg-[#32373e] text-xs font-medium text-[#d5dbe2]">Cancelar</button>
+                <button onclick="closeConfirmModal()" class="flex-1 py-1.5 rounded-md bg-[#32373e] text-xs font-medium text-[#c2c2d0]">Cancelar</button>
                 <button id="confirm-accept-btn" class="flex-1 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-xs font-semibold text-white">Confirmar</button>
             </div>
         </div>
@@ -1210,7 +1229,7 @@
                         type="button"
                         onclick="event.stopPropagation(); removeTagItem('${targetId}', ${idx}, ${isDraft})"
                         title="Eliminar etiqueta"
-                        class="text-[#7d8794] hover:text-red-400 text-[10px] leading-none flex items-center justify-center shrink-0 transition"
+                        class="text-[#7f7f91] hover:text-red-400 text-[10px] leading-none flex items-center justify-center shrink-0 transition"
                     >
                         <i class="fa-solid fa-xmark"></i>
                     </button>
@@ -1226,7 +1245,7 @@
                         onclick="event.stopPropagation()"
                         onkeydown="handleTagInputKeyDown(event, '${targetId}', ${isDraft})"
                         onblur="commitTagFromInput('${targetId}', ${isDraft}, false)"
-                        class="w-28 bg-[#181c21] border border-[#78b242] rounded-md px-1.5 py-0.5 text-[11px] text-[#e2e6ec] focus:outline-none"
+                        class="w-28 bg-[#181c21] border border-[#78b242] rounded-md px-1.5 py-0.5 text-[11px] text-[#c2c2d0] focus:outline-none"
                    >`
                 : `<button
                         type="button"
@@ -1248,7 +1267,7 @@
         function buildReadInfoCellHTML(part) {
             const tags = getActivePartTags(part);
             if (tags.length === 0) {
-                return '<span class="text-[#5e6672]">—</span>';
+                return '<span class="text-[#5a5a6c]">—</span>';
             }
 
             const isExpanded = expandedInfoPartId === part.id;
@@ -1267,7 +1286,7 @@
             }
 
             const tagsHTML = tags.map(t => `
-                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#1d232b] border border-[#3d4756] text-[#dfe6ef] text-[11px] font-medium">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#1d232b] border border-[#3d4756] text-[#c2c2d0] text-[11px] font-medium">
                     ${escapeHTML(t)}
                 </span>
             `).join('');
@@ -1304,9 +1323,9 @@
             }
             if (btn) {
                 if (onlyWithObservations) {
-                    btn.className = 'px-4 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-xs font-semibold text-white transition flex items-center gap-1.5';
+                    btn.className = 'px-4 py-1.5 rounded-md bg-[#78b242] hover:bg-[#64983a] border border-[#78b242] text-xs font-semibold text-white transition flex items-center gap-1.5';
                 } else {
-                    btn.className = 'px-4 py-1.5 rounded-md bg-[#78b242] hover:bg-[#64983a] text-xs font-semibold text-white transition flex items-center gap-1.5';
+                    btn.className = 'px-4 py-1.5 rounded-md bg-red-500/25 hover:bg-red-500/35 border border-red-400/50 text-xs font-semibold text-red-200 transition flex items-center gap-1.5';
                 }
             }
         }
@@ -2619,21 +2638,21 @@
                         <input type="text" id="draft-cat-${row.id}" value="${escapeHTML(row.categoria)}" placeholder="Categoría" oninput="updatePendingChangesIndicator()" class="inline-cell-input">
                     </div>
                     <div class="lg:col-span-2">
-                        <input type="text" id="draft-obs-${row.id}" value="${escapeHTML(row.observaciones)}" placeholder="Inconsistencias" oninput="updatePendingChangesIndicator()" class="inline-cell-input text-[#aeb6c2]">
+                        <input type="text" id="draft-obs-${row.id}" value="${escapeHTML(row.observaciones)}" placeholder="Inconsistencias" oninput="updatePendingChangesIndicator()" class="inline-cell-input text-[#a9a9b9]">
                     </div>
                     <div class="lg:col-span-2 flex items-center">
                         ${tagsHTML}
                     </div>
                     <div class="lg:col-span-2 flex items-center justify-between gap-2">
                         <div class="flex flex-wrap items-center gap-1.5 min-w-0 flex-1 py-0.5">
-                            ${chipsHTML || '<span class="text-[11px] text-[#6d7682] font-mono">Sin archivos</span>'}
+                            ${chipsHTML || '<span class="text-[11px] text-[#666679] font-mono">Sin archivos</span>'}
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <label title="Cargar .iam, .ipt, .stl o imágenes" class="cursor-pointer w-7 h-7 rounded-md bg-[#2b2e33] hover:bg-[#32373e] border border-[#44474e] hover:border-[#78b242] text-[#78b242] flex items-center justify-center transition">
                                 <i class="fa-solid fa-plus text-xs"></i>
                                 <input type="file" accept="${ACCEPTED_UPLOAD_EXTENSIONS}" multiple class="hidden" onchange="onDraftFilesSelected('${row.id}', event)">
                             </label>
-                            <button type="button" onclick="removeDraftRow('${row.id}')" title="Quitar fila" class="w-7 h-7 rounded-md bg-[#2b2e33] hover:bg-red-950/60 border border-[#44474e] text-[#9aa2ad] hover:text-red-400 text-xs flex items-center justify-center transition">
+                            <button type="button" onclick="removeDraftRow('${row.id}')" title="Quitar fila" class="w-7 h-7 rounded-md bg-[#2b2e33] hover:bg-red-950/60 border border-[#44474e] text-[#8f8fa1] hover:text-red-400 text-xs flex items-center justify-center transition">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         </div>
@@ -3236,7 +3255,7 @@
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
                                 <i class="fa-solid ${isCollapsed ? 'fa-chevron-right' : 'fa-chevron-down'} text-[10px] text-[#78b242] w-3"></i>
-                                <span class="font-semibold text-xs uppercase tracking-wide ${group.isUncategorized ? 'text-[#9aa2ad]' : 'text-[#e6eaef]'}">${escapeHTML(group.label)}</span>
+                                <span class="font-semibold text-xs uppercase tracking-wide ${group.isUncategorized ? 'text-[#8f8fa1]' : 'text-[#d0d0dc]'}">${escapeHTML(group.label)}</span>
                             </div>
                             <span class="px-2 py-0.5 rounded-md bg-[#181c20] border border-[#343a42] font-mono text-[10px] text-[#78b242]">
                                 ${group.items.length}
@@ -3256,13 +3275,14 @@
                     const tr = document.createElement('tr');
                     tr.dataset.partId = part.id;
                     tr.dataset.partCode = part.codigo || part.id;
-                    tr.className = `hover:bg-[#2d3238] transition-colors cursor-pointer ${hasObs ? 'row-has-obs' : ''} ${isSelected ? 'row-selected' : ''}`;
+                    tr.className = `cursor-pointer ${hasObs ? 'row-has-obs' : ''} ${isSelected ? 'row-selected' : ''}`;
                     tr.addEventListener('click', () => selectPartRow(part.id));
 
                     if (isAdmin) {
                         const adminTagsHTML = buildAdminTagsEditorHTML(part.id, getActivePartTags(part), false);
                         tr.innerHTML = `
-                            <td class="py-2.5 px-2.5 whitespace-nowrap">
+                            <td class="relative py-2.5 px-2.5 whitespace-nowrap">
+                                <i class="dw-obs-icon fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
                                 <input type="text" id="edit-code-${part.id}" value="${escapeHTML(part.codigo)}" class="inline-cell-input font-mono text-[#78b242] w-28">
                             </td>
                             <td class="py-2.5 px-2.5 min-w-[170px]">
@@ -3272,7 +3292,7 @@
                                 <input type="text" id="edit-cat-${part.id}" value="${escapeHTML(part.categoria)}" class="inline-cell-input">
                             </td>
                             <td class="py-2.5 px-2.5 min-w-[160px]">
-                                <input type="text" id="edit-obs-${part.id}" value="${escapeHTML(part.observaciones || '')}" class="inline-cell-input ${hasObs ? 'text-red-200 border-red-400/50' : 'text-[#aeb6c2]'}">
+                                <input type="text" id="edit-obs-${part.id}" value="${escapeHTML(part.observaciones || '')}" class="inline-cell-input ${hasObs ? 'text-red-200 border-red-400/50' : 'text-[#a9a9b9]'}">
                             </td>
                             <td class="py-2.5 px-2.5 min-w-[160px]">
                                 <div class="info-cell-slot">${adminTagsHTML}</div>
@@ -3281,7 +3301,7 @@
                                 <div class="files-cell-slot">${filesCellHTML}</div>
                             </td>
                             <td class="py-2.5 px-2.5 whitespace-nowrap text-right">
-                                <button onclick="event.stopPropagation(); confirmDeletePart('${part.id}')" title="Eliminar ítem completo" class="px-2 py-1 rounded-md bg-[#33363c] hover:bg-red-950/60 text-[#aeb6c2] hover:text-red-400 text-xs transition">
+                                <button onclick="event.stopPropagation(); confirmDeletePart('${part.id}')" title="Eliminar ítem completo" class="px-2 py-1 rounded-md bg-[#33363c] hover:bg-red-950/60 text-[#a9a9b9] hover:text-red-400 text-xs transition">
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             </td>
@@ -3289,10 +3309,10 @@
                     } else {
                         const readInfoHTML = buildReadInfoCellHTML(part);
                         tr.innerHTML = `
-                            <td class="py-3.5 px-3 whitespace-nowrap font-mono text-xs font-semibold text-[#78b242] align-top">${escapeHTML(part.codigo)}</td>
-                            <td class="py-3.5 px-3 text-[#e2e6ec] font-medium align-top">${escapeHTML(part.descripcion)}</td>
-                            <td class="py-3.5 px-3 whitespace-nowrap text-[#cfd5de] align-top">${escapeHTML(part.categoria)}</td>
-                            <td class="py-3.5 px-3 max-w-md align-top ${hasObs ? 'text-red-200 font-medium' : 'text-[#9aa2ad]'}">${escapeHTML(part.observaciones || '—')}</td>
+                            <td class="relative py-3.5 px-3 whitespace-nowrap font-mono text-xs font-semibold text-[#78b242] align-top"><i class="dw-obs-icon fa-solid fa-triangle-exclamation" aria-hidden="true"></i>${escapeHTML(part.codigo)}</td>
+                            <td class="py-3.5 px-3 text-[#c2c2d0] font-medium align-top">${escapeHTML(part.descripcion)}</td>
+                            <td class="py-3.5 px-3 whitespace-nowrap text-[#b8b8c7] align-top">${escapeHTML(part.categoria)}</td>
+                            <td class="py-3.5 px-3 max-w-md align-top ${hasObs ? 'text-red-200 font-medium' : 'text-[#8f8fa1]'}">${escapeHTML(part.observaciones || '—')}</td>
                             <td class="py-3.5 px-3 text-center align-top">
                                 <div class="info-cell-slot flex justify-center">${readInfoHTML}</div>
                             </td>
@@ -3464,7 +3484,7 @@
         function showToast(msg) {
             const c = document.getElementById('toast-container');
             const d = document.createElement('div');
-            d.className = 'px-3.5 py-2.5 rounded-md border bg-[#23272c] border-[#78b242]/60 text-[#e2e6ec] shadow-xl text-xs font-medium';
+            d.className = 'px-3.5 py-2.5 rounded-md border bg-[#23272c] border-[#78b242]/60 text-[#c2c2d0] shadow-xl text-xs font-medium';
             d.textContent = msg;
             c.appendChild(d);
             setTimeout(() => d.remove(), 3200);
@@ -3573,7 +3593,7 @@
         };
         const DWC_FERR_TITLE = 'DATAWAVES - FERRETERÍA CAD';
         const DWC_CAT_TITLE = 'DATAWAVES - CATÁLOGO DATAWAVES';
-        const DWC_DASH = '<span class="text-[#5e6672]">—</span>';
+        const DWC_DASH = '<span class="text-[#5a5a6c]">—</span>';
 
         let activeModule = 'ferreteria';
         let dwcClient = null;
@@ -4099,7 +4119,7 @@
             const isUrl = /^https?:\/\//i.test(ruta);
             const textHTML = isUrl
                 ? `<a href="${escapeHTML(ruta)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="${escapeHTML(ruta)}" class="font-mono text-[11px] text-[#a6d277] hover:underline truncate">${escapeHTML(ruta)}</a>`
-                : `<span title="${escapeHTML(ruta)}" class="font-mono text-[11px] text-[#cfd5de] truncate">${escapeHTML(ruta)}</span>`;
+                : `<span title="${escapeHTML(ruta)}" class="font-mono text-[11px] text-[#b8b8c7] truncate">${escapeHTML(ruta)}</span>`;
             return `
                 <div class="flex items-center gap-1.5 max-w-[280px]">
                     ${textHTML}
@@ -4157,7 +4177,7 @@
             return `
                 <div class="flex items-center justify-between gap-2 min-w-[150px]">
                     <div class="flex flex-wrap items-center gap-1.5 py-0.5 min-w-0">
-                        ${chips || '<span class="text-[11px] text-[#6d7682] font-mono">Sin imagen</span>'}
+                        ${chips || '<span class="text-[11px] text-[#666679] font-mono">Sin imagen</span>'}
                     </div>
                     <label
                         onclick="event.stopPropagation()"
@@ -4173,9 +4193,9 @@
 
         function dwcReadRowHTML(it) {
             return `
-                <td class="py-3.5 px-3 text-[#e2e6ec] font-medium align-top min-w-[180px]">${escapeHTML(it.descripcion) || DWC_DASH}</td>
-                <td class="py-3.5 px-3 whitespace-nowrap text-[#cfd5de] align-top">${escapeHTML(it.categoria) || DWC_DASH}</td>
-                <td class="py-3.5 px-3 text-[#cfd5de] align-top">
+                <td class="py-3.5 px-3 text-[#c2c2d0] font-medium align-top min-w-[180px]">${escapeHTML(it.descripcion) || DWC_DASH}</td>
+                <td class="py-3.5 px-3 whitespace-nowrap text-[#b8b8c7] align-top">${escapeHTML(it.categoria) || DWC_DASH}</td>
+                <td class="py-3.5 px-3 text-[#b8b8c7] align-top">
                     ${it.ubicacion
                         ? `<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-amber-400 text-[10px]"></i>${escapeHTML(it.ubicacion)}</span>`
                         : DWC_DASH}
@@ -4184,7 +4204,7 @@
                     <div class="dwc-img-slot flex justify-center">${dwcReadImgHTML(it)}</div>
                 </td>
                 <td class="py-3.5 px-3 whitespace-nowrap font-mono text-xs font-semibold text-[#78b242] align-top">${escapeHTML(it.codigo) || DWC_DASH}</td>
-                <td class="py-3.5 px-3 max-w-xs text-[#aeb6c2] align-top">${escapeHTML(it.notas) || DWC_DASH}</td>
+                <td class="py-3.5 px-3 max-w-xs text-[#a9a9b9] align-top">${escapeHTML(it.notas) || DWC_DASH}</td>
                 <td class="py-3.5 px-3 align-top">${dwcRutaHTML(it)}</td>
             `;
         }
@@ -4208,10 +4228,10 @@
                     <div class="dwc-img-slot">${dwcAdminImgsHTML(it.id, false)}</div>
                 </td>
                 ${inp('codigo', 'font-mono text-[#78b242]', 'min-w-[110px]')}
-                ${inp('notas', 'text-[#aeb6c2]', 'min-w-[150px]')}
+                ${inp('notas', 'text-[#a9a9b9]', 'min-w-[150px]')}
                 ${inp('ruta', 'font-mono', 'min-w-[170px]')}
                 <td class="py-2.5 px-2.5 whitespace-nowrap text-right">
-                    <button onclick="event.stopPropagation(); dwcConfirmDelete('${it.id}')" title="Eliminar ítem del catálogo" class="px-2 py-1 rounded-md bg-[#33363c] hover:bg-red-950/60 text-[#aeb6c2] hover:text-red-400 text-xs transition">
+                    <button onclick="event.stopPropagation(); dwcConfirmDelete('${it.id}')" title="Eliminar ítem del catálogo" class="px-2 py-1 rounded-md bg-[#33363c] hover:bg-red-950/60 text-[#a9a9b9] hover:text-red-400 text-xs transition">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </td>
@@ -4269,7 +4289,7 @@
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
                                 <i class="fa-solid ${isCollapsed ? 'fa-chevron-right' : 'fa-chevron-down'} text-[10px] text-[#78b242] w-3"></i>
-                                <span class="font-semibold text-xs uppercase tracking-wide ${g.isUncat ? 'text-[#9aa2ad]' : 'text-[#e6eaef]'}">${escapeHTML(g.label)}</span>
+                                <span class="font-semibold text-xs uppercase tracking-wide ${g.isUncat ? 'text-[#8f8fa1]' : 'text-[#d0d0dc]'}">${escapeHTML(g.label)}</span>
                             </div>
                             <span class="px-2 py-0.5 rounded-md bg-[#181c20] border border-[#343a42] font-mono text-[10px] text-[#78b242]">${g.items.length}</span>
                         </div>
@@ -4282,7 +4302,7 @@
                     const tr = document.createElement('tr');
                     tr.dataset.dwcId = it.id;
                     tr.dataset.dwcLabel = it.descripcion || it.codigo || it.id;
-                    tr.className = `hover:bg-[#2d3238] transition-colors cursor-pointer ${dwcSelectedId === it.id ? 'row-selected' : ''}`;
+                    tr.className = `cursor-pointer ${dwcSelectedId === it.id ? 'row-selected' : ''}`;
                     tr.addEventListener('click', () => dwcSelectRow(it.id));
                     tr.innerHTML = isAdmin ? dwcAdminRowHTML(it) : dwcReadRowHTML(it);
                     frag.appendChild(tr);
@@ -4310,10 +4330,10 @@
                     <div class="lg:col-span-1">${inp(r, 'ubicacion', idx)}</div>
                     <div class="lg:col-span-2">${dwcAdminImgsHTML(r.id, true)}</div>
                     <div class="lg:col-span-1">${inp(r, 'codigo', idx, 'font-mono text-[#78b242]')}</div>
-                    <div class="lg:col-span-2">${inp(r, 'notas', idx, 'text-[#aeb6c2]')}</div>
+                    <div class="lg:col-span-2">${inp(r, 'notas', idx, 'text-[#a9a9b9]')}</div>
                     <div class="lg:col-span-2">${inp(r, 'ruta', idx, 'font-mono')}</div>
                     <div class="lg:col-span-1 flex justify-end">
-                        <button type="button" onclick="dwcRemoveDraft('${r.id}')" title="Quitar fila" class="w-7 h-7 rounded-md bg-[#2b2e33] hover:bg-red-950/60 border border-[#44474e] text-[#9aa2ad] hover:text-red-400 text-xs flex items-center justify-center transition">
+                        <button type="button" onclick="dwcRemoveDraft('${r.id}')" title="Quitar fila" class="w-7 h-7 rounded-md bg-[#2b2e33] hover:bg-red-950/60 border border-[#44474e] text-[#8f8fa1] hover:text-red-400 text-xs flex items-center justify-center transition">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
